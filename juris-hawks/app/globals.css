@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-parchment-200 text-ink-900 dark:bg-ink-900 dark:text-parchment-200 font-body antialiased;
+}
+
+::selection {
+  @apply bg-brass/30 text-ink-900;
+}
+
+/* visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #B08D57;
+  outline-offset: 3px;
+}
+
+.rule {
+  @apply h-px w-full bg-ink-900/10 dark:bg-parchment-200/15;
+}
+
+.rule-v {
+  @apply w-px h-full bg-ink-900/10 dark:bg-parchment-200/15;
+}
+
+.case-caption {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+}
+
+.docket-cursor::after {
+  content: "|";
+  @apply animate-blink text-brass;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: theme("backgroundImage.grain");
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "slug": "understanding-peca-cyber-crime-courts",
+    "title": "Understanding PECA and the Special Courts for Cyber Crime",
+    "category": "Cyber Crime",
+    "excerpt": "A plain-language look at how the Prevention of Electronic Crimes Act works in practice, and what to expect if the FIA has contacted you.",
+    "body": "The Prevention of Electronic Crimes Act (PECA) created a dedicated legal track for offences committed online — from cyber harassment to unauthorised access of a system or data. Unlike a conventional criminal file, a PECA matter usually begins with a complaint to the FIA's Cyber Crime Wing rather than a local police station, and it is tried before Special Courts constituted specifically for these offences.\n\nThe practical difference is procedural. Evidence is largely digital — device images, call data records, IP logs — and the chain of custody around that evidence often decides the case long before trial. Getting ahead of the investigation stage, rather than waiting for a formal charge, is usually the single most important thing a person under inquiry can do.\n\nIf you have received a notice from the FIA or believe you are the subject of a cyber crime complaint, early legal advice on both the substance of the allegation and the handling of digital evidence makes a material difference to the outcome.",
+    "coverImage": "/images/courtroom-art.jpg",
+    "author": "Ali Raza Rao",
+    "publishedAt": "2026-05-14",
+    "readMinutes": 6
+  },
+  {
+    "id": "2",
+    "slug": "filing-a-constitutional-petition-in-pakistan",
+    "title": "When to File a Constitutional Petition — and When Not To",
+    "category": "Constitutional Law",
+    "excerpt": "Writ jurisdiction is powerful but narrow. Here is how to tell whether your matter genuinely belongs before a High Court.",
+    "body": "Article 199 of the Constitution gives the High Courts wide writ jurisdiction — but that jurisdiction is meant to be used sparingly, and only where the ordinary remedy is inadequate or the action complained of is without lawful authority.\n\nIn practice, this means a constitutional petition is the right tool when a state functionary — police, a regulator, a government department — has acted outside its powers, or where a fundamental right has been violated and no other adequate forum exists. It is usually the wrong tool for a straightforward contractual or civil dispute that a trial court can resolve on facts and evidence.\n\nCourts have repeatedly held that where an alternate remedy exists and has not been exhausted, a writ petition may be dismissed on that ground alone, regardless of the merits. Before filing, the real question is not just 'were we wronged', but 'is this the forum, and is this the moment'.",
+    "coverImage": "/images/press-clip-ihc.jpg",
+    "author": "Ali Raza Rao",
+    "publishedAt": "2026-04-02",
+    "readMinutes": 5
+  },
+  {
+    "id": "3",
+    "slug": "fia-act-1974-explained",
+    "title": "The FIA Act, 1974: Powers, Jurisdiction, and Where It Overlaps With Provincial Police",
+    "category": "Federal Investigation",
+    "excerpt": "Notes from a recent lecture delivered to probationary officers on the scope and limits of the FIA's investigative powers.",
+    "body": "The Federal Investigation Agency Act, 1974 gives the FIA jurisdiction over a defined set of federal offences — customs, immigration, cyber crime, and a schedule of other matters — rather than general criminal jurisdiction across the country.\n\nA common point of confusion, including among officers early in their careers, is where FIA jurisdiction ends and provincial police jurisdiction begins. The short answer is that the FIA's powers are jurisdiction-specific: an offence must fall within the Act's schedule, or be referred to it by the federal government, for the Agency to properly investigate it.\n\nThis distinction matters enormously to anyone under investigation. A challenge to jurisdiction, raised early and correctly, can be as significant to the outcome of a matter as a challenge on the facts.",
+    "coverImage": "/images/lecture-photo.jpg",
+    "author": "Ali Raza Rao",
+    "publishedAt": "2025-11-05",
+    "readMinutes": 7
+  }
+]
