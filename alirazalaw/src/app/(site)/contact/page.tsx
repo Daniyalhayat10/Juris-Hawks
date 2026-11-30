@@ -1,52 +1,83 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/contact/contact-form";
+import PageHeader from "@/components/ui/page-header";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Office 34, Main Johar Road, F-8 Markaz, Islamabad. Phone 0342 1000004.",
+};
 
 export default function ContactPage() {
   return (
-    <main className="pt-40 pb-24 sm:pt-48">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 sm:px-10 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Contact</div>
-          <h1 className="mt-3 font-display text-5xl leading-tight tracking-tight sm:text-6xl">
-            Let&rsquo;s discuss
-            <br /> your matter.
-          </h1>
-          <p className="mt-6 max-w-sm text-base leading-relaxed text-stone">
-            Consultations are conducted directly with Ali Raza. Share the
-            essentials below, or reach chambers directly using the details
-            here.
-          </p>
+    <main>
+      <PageHeader
+        number="03"
+        label="Contact"
+        title={
+          <>
+            Tell us what <em className="italic">happened.</em>
+          </>
+        }
+        intro="Call, message on WhatsApp, or send the form. If a hearing or a reply deadline is close, call."
+      />
 
-          <div className="mt-10 space-y-5 border-t border-panel-line pt-8 text-sm">
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-wider text-gold">Office</div>
-              <div className="mt-1 text-white/80">
-                Office 34, Main Johar Road, Near PSO, F-8 Markaz, Islamabad
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto grid max-w-[1240px] gap-16 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div>
+            <dl className="border-t border-ink/80">
+              <div className="border-b border-line py-6">
+                <dt className="label text-muted">Phone</dt>
+                <dd className="mt-2">
+                  <a href="tel:+923421000004" className="display text-3xl hover:text-oxblood">
+                    0342 1000004
+                  </a>
+                </dd>
               </div>
-            </div>
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-wider text-gold">Phone</div>
-              <a href="tel:+923421000004" className="mt-1 block text-white/80 hover:text-white">
-                0342 1000004
-              </a>
-            </div>
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-wider text-gold">Email</div>
-              <a href="mailto:alirazarao@live.com" className="mt-1 block text-white/80 hover:text-white">
-                alirazarao@live.com
-              </a>
-            </div>
-            <div>
-              <div className="font-mono text-[11px] uppercase tracking-wider text-gold">Office Hours</div>
-              <div className="mt-1 text-white/80">Monday – Saturday, 10:00 AM – 7:00 PM</div>
-            </div>
+              <div className="border-b border-line py-6">
+                <dt className="label text-muted">WhatsApp</dt>
+                <dd className="mt-2">
+                  <a
+                    href="https://wa.me/923421000004"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-u text-lg"
+                  >
+                    Message on WhatsApp
+                  </a>
+                </dd>
+              </div>
+              <div className="border-b border-line py-6">
+                <dt className="label text-muted">Email</dt>
+                <dd className="mt-2">
+                  <a href="mailto:alirazarao@live.com" className="link-u text-lg">
+                    alirazarao@live.com
+                  </a>
+                </dd>
+              </div>
+              <div className="border-b border-line py-6">
+                <dt className="label text-muted">Office</dt>
+                <dd className="mt-2 text-lg leading-snug">
+                  Office 34, Main Johar Road,
+                  <br />
+                  Near PSO, F-8 Markaz,
+                  <br />
+                  Islamabad
+                </dd>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Main+Johar+Road+F-8+Markaz+Islamabad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-u mt-3 inline-block text-[15px] text-oxblood"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            </dl>
           </div>
-        </div>
 
-        <ContactForm />
-      </div>
+          <ContactForm />
+        </div>
+      </section>
     </main>
   );
 }

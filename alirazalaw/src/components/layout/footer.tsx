@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 const COURTS = [
   { name: "Islamabad High Court", href: "https://ihc.gov.pk/" },
@@ -8,16 +7,16 @@ const COURTS = [
   { name: "Peshawar High Court", href: "https://peshawarhighcourt.gov.pk/" },
 ];
 
-const PRACTICE_LINKS = [
-  { name: "Constitutional Law", href: "/practice-areas/constitutional-law" },
-  { name: "Criminal Law", href: "/practice-areas/criminal-law" },
-  { name: "Cyber Crime", href: "/practice-areas/cyber-crime" },
-  { name: "Corporate Law", href: "/practice-areas/corporate-law" },
+const PRACTICE = [
+  { name: "Criminal law", href: "/practice-areas/criminal-law" },
+  { name: "Constitutional law", href: "/practice-areas/constitutional-law" },
+  { name: "Cyber crime", href: "/practice-areas/cyber-crime" },
+  { name: "Corporate law", href: "/practice-areas/corporate-law" },
+  { name: "All practice areas", href: "/practice-areas" },
 ];
 
-const FIRM_LINKS = [
+const SITE = [
   { name: "About", href: "/about" },
-  { name: "Team", href: "/team" },
   { name: "Insights", href: "/insights" },
   { name: "FAQ", href: "/faq" },
   { name: "Contact", href: "/contact" },
@@ -25,40 +24,56 @@ const FIRM_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-panel-line bg-panel">
-      <div className="docket-strip">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 sm:grid-cols-4">
-          {COURTS.map((c) => (
-            <a
-              key={c.name}
-              href={c.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="docket-item group flex items-center justify-between gap-2 px-5 py-3.5 font-mono text-[11px] uppercase tracking-wider text-stone transition-colors hover:text-gold-bright"
-            >
-              {c.name}
-              <ArrowUpRight size={12} className="opacity-0 transition-opacity group-hover:opacity-100" />
-            </a>
-          ))}
+    <footer className="bg-night text-on-night">
+      <div className="mx-auto max-w-[1240px] px-6 pt-20 sm:px-10">
+        <div className="display max-w-3xl text-[clamp(2.4rem,5.4vw,4.6rem)]">
+          Facing a case or a notice? Call before you reply to anyone.
         </div>
-      </div>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Link
+            href="/contact"
+            className="bg-on-night px-7 py-3.5 text-[15px] font-medium text-night transition-colors hover:bg-white"
+          >
+            Book a consultation
+          </Link>
+          <a
+            href="tel:+923421000004"
+            className="border border-white/30 px-7 py-3.5 text-[15px] transition-colors hover:border-white hover:bg-white/10"
+          >
+            0342 1000004
+          </a>
+        </div>
 
-      <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-1">
-            <div className="font-display text-2xl tracking-tight">Ali Raza</div>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone">
-              Advocate, Supreme Court of Pakistan. Constitutional, corporate,
-              criminal and cyber crime counsel, Islamabad.
+        <div className="mt-20 grid gap-12 border-t border-night-line pt-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="label text-brass">Office</div>
+            <p className="mt-5 text-[15px] leading-relaxed text-on-night-muted">
+              Office 34, Main Johar Road,
+              <br />
+              Near PSO, F-8 Markaz,
+              <br />
+              Islamabad
             </p>
+            <a
+              href="tel:+923421000004"
+              className="link-u mt-5 block text-[15px]"
+            >
+              0342 1000004
+            </a>
+            <a
+              href="mailto:alirazarao@live.com"
+              className="link-u mt-1 block text-[15px]"
+            >
+              alirazarao@live.com
+            </a>
           </div>
 
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Practice</div>
-            <ul className="mt-4 space-y-2.5">
-              {PRACTICE_LINKS.map((l) => (
+            <div className="label text-brass">Practice</div>
+            <ul className="mt-5 space-y-3 text-[15px]">
+              {PRACTICE.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-stone transition-colors hover:text-white">
+                  <Link href={l.href} className="text-on-night-muted transition-colors hover:text-on-night">
                     {l.name}
                   </Link>
                 </li>
@@ -67,11 +82,11 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Chambers</div>
-            <ul className="mt-4 space-y-2.5">
-              {FIRM_LINKS.map((l) => (
+            <div className="label text-brass">Site</div>
+            <ul className="mt-5 space-y-3 text-[15px]">
+              {SITE.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-stone transition-colors hover:text-white">
+                  <Link href={l.href} className="text-on-night-muted transition-colors hover:text-on-night">
                     {l.name}
                   </Link>
                 </li>
@@ -80,27 +95,34 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">Contact</div>
-            <ul className="mt-4 space-y-2.5 text-sm text-stone">
-              <li>Office 34, Main Johar Road, Near PSO, F-8 Markaz, Islamabad</li>
-              <li>
-                <a href="tel:+923421000004" className="transition-colors hover:text-white">0342 1000004</a>
-              </li>
-              <li>
-                <a href="mailto:alirazarao@live.com" className="transition-colors hover:text-white">
-                  alirazarao@live.com
-                </a>
-              </li>
+            <div className="label text-brass">Court websites</div>
+            <ul className="mt-5 space-y-3 text-[15px]">
+              {COURTS.map((c) => (
+                <li key={c.name}>
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-on-night-muted transition-colors hover:text-on-night"
+                  >
+                    {c.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-panel-line pt-6 text-xs text-stone sm:flex-row sm:items-center">
-          <span>&copy; {new Date().getFullYear()} Ali Raza Law Chambers. All rights reserved.</span>
-          <div className="flex gap-5">
-            <Link href="/privacy" className="hover:text-white">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-white">Terms</Link>
-          </div>
+        <div className="mt-16 flex flex-col gap-3 border-t border-night-line py-8 text-[13px] text-on-night-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>&copy; {new Date().getFullYear()} Ali Raza Rao, Advocate. Islamabad.</span>
+          <span className="max-w-xl sm:text-right">
+            This website gives general information, not legal advice. Reading it does
+            not make you a client.
+          </span>
+          <span className="flex gap-6">
+            <Link href="/privacy" className="hover:text-on-night">Privacy</Link>
+            <Link href="/terms" className="hover:text-on-night">Terms</Link>
+          </span>
         </div>
       </div>
     </footer>

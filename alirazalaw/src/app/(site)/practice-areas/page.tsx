@@ -2,12 +2,13 @@ import { db } from "@/db";
 import { practiceAreas } from "@/db/schema";
 import { asc, eq } from "drizzle-orm";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import PageHeader from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
-  title: "Practice Areas",
-  description: "Twelve areas of practice before Pakistan's superior courts and specialized tribunals.",
+  title: "Practice areas",
+  description:
+    "Criminal, constitutional, corporate, cyber crime, tax, banking, family, civil and other areas of law, from Islamabad.",
 };
 
 export const dynamic = "force-dynamic";
@@ -20,40 +21,48 @@ export default async function PracticeAreasPage() {
     .orderBy(asc(practiceAreas.order));
 
   return (
-    <main className="pt-40 pb-24 sm:pt-48">
-      <div className="mx-auto max-w-6xl px-6 sm:px-10">
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-          Areas of Practice
+    <main>
+      <PageHeader
+        number="02"
+        label="Practice areas"
+        title={
+          <>
+            Twelve areas of law, <em className="italic">one office.</em>
+          </>
+        }
+        intro="Open an area to see how a case usually runs and the questions people ask first."
+      />
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-[1240px] px-6 sm:px-10">
+          <ul className="border-t border-ink/80">
+            {areas.map((a, i) => (
+              <li key={a.slug} className="border-b border-line">
+                <Link
+                  href={`/practice-areas/${a.slug}`}
+                  className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-2 py-7 sm:grid-cols-[4rem_1fr_1fr_2rem] sm:gap-x-8"
+                >
+                  <span className="label text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span className="display block text-[clamp(1.8rem,3vw,2.8rem)] transition-transform duration-500 group-hover:translate-x-2 group-hover:text-oxblood">
+                      {a.name}
+                    </span>
+                    <span className="label mt-2 block text-muted">{a.eyebrow}</span>
+                  </span>
+                  <span className="col-start-2 text-[15px] leading-snug text-ink-soft sm:col-start-auto">
+                    {a.shortDescription}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="hidden text-xl text-muted transition-all duration-500 group-hover:translate-x-1 group-hover:text-oxblood sm:block"
+                  >
+                    &rarr;
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <h1 className="mt-3 max-w-2xl font-display text-5xl leading-tight tracking-tight sm:text-6xl">
-          Advice built on the discipline
-          <br /> of a single practitioner.
-        </h1>
-
-        <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-panel-line bg-panel-line sm:grid-cols-2 lg:grid-cols-3">
-          {areas.map((a) => (
-            <Link
-              key={a.slug}
-              href={`/practice-areas/${a.slug}`}
-              className="group flex flex-col justify-between gap-8 bg-ink p-7 transition-colors hover:bg-panel"
-            >
-              <div>
-                <div className="font-mono text-[10px] uppercase tracking-widest text-gold">
-                  {a.eyebrow}
-                </div>
-                <h2 className="mt-2 font-display text-2xl tracking-tight group-hover:text-gold-bright">
-                  {a.name}
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-stone">{a.shortDescription}</p>
-              </div>
-              <ArrowUpRight
-                size={18}
-                className="text-stone transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-bright"
-              />
-            </Link>
-          ))}
-        </div>
-      </div>
+      </section>
     </main>
   );
 }

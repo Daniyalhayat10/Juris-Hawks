@@ -1,33 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import PageHeader from "@/components/ui/page-header";
 
-export const metadata: Metadata = { title: "Frequently Asked Questions" };
+export const metadata: Metadata = { title: "Questions people ask" };
 
 const FAQS = [
   {
-    q: "How do I book an initial consultation?",
-    a: "Use the contact form or call the office directly. Most initial consultations can be scheduled within a few business days, and urgent matters (such as a recent FIR or an imminent hearing) are prioritised.",
+    q: "How do I book a consultation?",
+    a: "Call 0342 1000004, message on WhatsApp, or use the form on the contact page. If you have a hearing or a reply deadline coming up, call.",
   },
   {
-    q: "What should I bring to a first consultation?",
-    a: "Any documents relevant to your matter: court orders, notices, contracts, correspondence, or FIR copies. If you're unsure what's relevant, bring everything you have; it's easier to set aside what isn't needed than to work without it.",
+    q: "What should I bring?",
+    a: "Any FIR, complaint, notice, summons or court order, the dates that matter, your documents and messages about the matter, and a copy of your CNIC. If something is missing, come anyway.",
   },
   {
     q: "Do you take cases outside Islamabad?",
-    a: "Yes, where the matter is before the Supreme Court, Islamabad High Court, or a tribunal with jurisdiction reachable from Islamabad. For matters strictly local to another city's district courts, a referral to appropriate local counsel may be more practical, and that will be discussed candidly at the consultation.",
+    a: "Ask. It depends on the court and the case. If another lawyer would serve you better, you will be told.",
   },
   {
-    q: "How are fees structured?",
-    a: "Fee structures depend on the nature and expected duration of the matter. This is discussed transparently before any engagement begins, so there are no surprises.",
+    q: "How are fees decided?",
+    a: "Fees depend on the kind of case and how long it is likely to run. Ask about fees at the first meeting, before you decide to go ahead.",
   },
   {
-    q: "Can foreign clients or companies be represented?",
-    a: "Yes. Foreign individuals and companies with legal interests, disputes, or regulatory exposure in Pakistan are represented directly, with coordination across jurisdictions where a matter requires it.",
+    q: "Can you act for someone who lives abroad?",
+    a: "Yes. Property, family and business matters in Pakistan can be run for a client overseas using a power of attorney and online meetings.",
   },
   {
-    q: "How long do typical matters take to resolve?",
-    a: "It varies significantly by forum and complexity. Bail matters can move in days; constitutional petitions and civil suits often take many months to conclude. Realistic timelines are discussed early, not promised upfront.",
+    q: "How long will my case take?",
+    a: "It depends on the court and the case. A bail application can be decided in days. A civil suit or a constitutional petition can take much longer. Ask for an honest estimate at the start.",
   },
 ];
 
@@ -43,37 +43,35 @@ export default function FAQPage() {
   };
 
   return (
-    <main className="pt-40 pb-24 sm:pt-48">
+    <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto max-w-3xl px-6 sm:px-10">
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">FAQ</div>
-        <h1 className="mt-3 font-display text-5xl leading-tight tracking-tight sm:text-6xl">
-          Frequently asked
-          <br /> questions.
-        </h1>
-
-        <div className="mt-16 divide-y divide-panel-line border-t border-panel-line">
-          {FAQS.map((f) => (
-            <div key={f.q} className="py-7">
-              <div className="font-display text-xl text-white">{f.q}</div>
-              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-stone">{f.a}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-16 flex items-center justify-between rounded-2xl border border-panel-line bg-panel p-7">
-          <div>
-            <div className="font-display text-xl">Still have a question?</div>
-            <div className="mt-1 text-sm text-stone">Get in touch directly.</div>
+      <PageHeader
+        number="04"
+        label="Questions"
+        title={
+          <>
+            Questions people <em className="italic">ask first.</em>
+          </>
+        }
+      />
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-[1240px] px-6 sm:px-10">
+          <div className="max-w-3xl border-t border-ink/80">
+            {FAQS.map((f) => (
+              <div key={f.q} className="border-b border-line py-8">
+                <h2 className="display text-[clamp(1.6rem,2.6vw,2.2rem)]">{f.q}</h2>
+                <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-ink-soft">{f.a}</p>
+              </div>
+            ))}
           </div>
           <Link
             href="/contact"
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-ink"
+            className="mt-12 inline-block bg-oxblood px-7 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep"
           >
-            Contact <ArrowUpRight size={14} />
+            Ask something else
           </Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

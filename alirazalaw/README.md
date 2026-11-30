@@ -107,3 +107,12 @@ No query call sites change — every `db.select().from(...)` in the app stays ex
 - Palette: deep ink (`#0b0f14`), antique gold (`#b08d57`), deep emerald (`#1f4d3d`), warm paper (`#f6f3ec`) — see `src/app/globals.css` `@theme` block.
 - Typography: Fraunces (display/serif headlines), Inter (body), JetBrains Mono (eyebrows, labels, credentials) — deliberately unusual for a law firm, ties "legal precision" to a modern editorial register.
 - Signature motif: the **docket strip** — a thin credential ticker styled after a court docket header, used under the hero and repeated in the footer for Quick Court Access.
+
+
+## Design and content notes (v2)
+
+- Design system lives in `src/app/globals.css` (paper, ink, one oxblood accent) with Instrument Serif and Hanken Grotesk.
+- Real photos are in `public/images`. Only photographs of Ali, his office, his lecture, and real press and TV coverage are used.
+- Nothing on the site states a number, year count, case result, award or client quote. Add real ones from the admin panel when they are confirmed.
+- The bar enrolment and court admissions line is deliberately left out until Ali confirms it. Older material says "Advocate High Court", so check before publishing.
+- Re-running `npm run db:seed` resets practice areas, team, categories and the admin user. It does not delete contact messages.

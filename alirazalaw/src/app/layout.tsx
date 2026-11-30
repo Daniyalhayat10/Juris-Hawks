@@ -1,41 +1,33 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jbmono = JetBrains_Mono({
-  variable: "--font-jbmono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alirazalaw.pk"),
   title: {
-    default: "Ali Raza — Advocate, Supreme Court of Pakistan",
-    template: "%s — Ali Raza, Advocate",
+    default: "Ali Raza Rao, Advocate in Islamabad",
+    template: "%s | Ali Raza Rao, Advocate",
   },
   description:
-    "Ali Raza is an Advocate of the Supreme Court of Pakistan based in Islamabad, advising on constitutional, corporate, criminal and cyber crime matters before the country's superior courts.",
+    "Ali Raza Rao is an advocate in Islamabad. Criminal defence, constitutional petitions, corporate advice and cyber crime cases. Office at F-8 Markaz.",
   openGraph: {
-    title: "Ali Raza — Advocate, Supreme Court of Pakistan",
+    title: "Ali Raza Rao, Advocate in Islamabad",
     description:
-      "Constitutional, corporate, criminal and cyber crime counsel before Pakistan's superior courts.",
+      "Criminal, constitutional, corporate and cyber crime cases. Islamabad.",
     locale: "en_PK",
     type: "website",
   },
@@ -45,8 +37,8 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "LegalService",
-  name: "Ali Raza Law Chambers",
-  image: "https://alirazalaw.pk/og-image.jpg",
+  name: "Ali Raza Rao, Advocate",
+  image: "https://alirazalaw.pk/images/office-desk.jpg",
   url: "https://alirazalaw.pk",
   telephone: "+923421000004",
   email: "alirazarao@live.com",
@@ -59,8 +51,8 @@ const organizationJsonLd = {
   areaServed: "PK",
   founder: {
     "@type": "Person",
-    name: "Ali Raza",
-    jobTitle: "Advocate, Supreme Court of Pakistan",
+    name: "Ali Raza Rao",
+    jobTitle: "Advocate",
   },
 };
 
@@ -70,7 +62,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${fraunces.variable} ${inter.variable} ${jbmono.variable} antialiased bg-ink text-white`}
+        className={`${instrument.variable} ${hanken.variable} antialiased`}
       >
         {/* eslint-disable-next-line react/no-danger */}
         <script

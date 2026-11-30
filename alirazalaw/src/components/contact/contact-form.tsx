@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+
+const FIELD =
+  "w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[17px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-oxblood";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", practiceArea: "", message: "" });
@@ -14,93 +16,98 @@ export default function ContactForm() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("saving");
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setStatus(res.ok ? "done" : "error");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      setStatus(res.ok ? "done" : "error");
+    } catch {
+      setStatus("error");
+    }
   }
 
   if (status === "done") {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-emerald/40 bg-emerald/10 px-8 py-16 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald/30">
-          <Check size={22} className="text-emerald-bright" />
-        </div>
-        <h3 className="mt-5 font-display text-2xl">Message received</h3>
-        <p className="mt-2 max-w-sm text-sm text-stone">
-          Thank you. Your message has been sent directly to chambers. Expect a
-          response within one to two business days.
+      <div className="border-t border-ink/80 pt-10">
+        <h2 className="display text-4xl">Message received.</h2>
+        <p className="mt-4 max-w-md text-lg text-ink-soft">
+          Thank you. It has been sent to the office. If it is urgent, call 0342
+          1000004.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5 rounded-2xl border border-panel-line bg-panel p-8">
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-          <label className="mb-1.5 block text-xs text-stone">Full Name</label>
+    <form onSubmit={onSubmit} className="border-t border-ink/80 pt-10">
+      <h2 className="display text-3xl sm:text-4xl">Send a message</h2>
+      <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        <label className="block">
+          <span className="label text-muted">Full name</span>
           <input
             required
             value={form.name}
             onChange={(e) => set("name", e.target.value)}
-            className="w-full rounded-lg border border-panel-line bg-ink px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+            className={FIELD}
           />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs text-stone">Email</label>
+        </label>
+        <label className="block">
+          <span className="label text-muted">Email</span>
           <input
             type="email"
             required
             value={form.email}
             onChange={(e) => set("email", e.target.value)}
-            className="w-full rounded-lg border border-panel-line bg-ink px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+            className={FIELD}
           />
-        </div>
-      </div>
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-          <label className="mb-1.5 block text-xs text-stone">Phone (optional)</label>
+        </label>
+        <label className="block">
+          <span className="label text-muted">Phone (optional)</span>
           <input
             value={form.phone}
             onChange={(e) => set("phone", e.target.value)}
-            className="w-full rounded-lg border border-panel-line bg-ink px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+            className={FIELD}
           />
-        </div>
-        <div>
-          <label className="mb-1.5 block text-xs text-stone">Practice Area</label>
+        </label>
+        <label className="block">
+          <span className="label text-muted">Area of law (optional)</span>
           <input
             value={form.practiceArea}
             onChange={(e) => set("practiceArea", e.target.value)}
-            placeholder="e.g. Constitutional Law"
-            className="w-full rounded-lg border border-panel-line bg-ink px-3.5 py-2.5 text-sm outline-none focus:border-gold placeholder:text-stone/40"
+            placeholder="Criminal, corporate, cyber crime..."
+            className={FIELD}
           />
-        </div>
-      </div>
-      <div>
-        <label className="mb-1.5 block text-xs text-stone">Message</label>
-        <textarea
-          required
-          rows={5}
-          minLength={10}
-          value={form.message}
-          onChange={(e) => set("message", e.target.value)}
-          className="w-full rounded-lg border border-panel-line bg-ink px-3.5 py-2.5 text-sm outline-none focus:border-gold"
-        />
+        </label>
+        <label className="block sm:col-span-2">
+          <span className="label text-muted">What happened</span>
+          <textarea
+            required
+            rows={5}
+            minLength={10}
+            value={form.message}
+            onChange={(e) => set("message", e.target.value)}
+            className={FIELD}
+          />
+        </label>
       </div>
       {status === "error" && (
-        <p className="text-xs text-red-400">Something went wrong. Please check the form and try again.</p>
+        <p className="mt-6 text-[15px] text-oxblood">
+          That did not go through. Check the form and try again, or call the office.
+        </p>
       )}
       <button
         type="submit"
         disabled={status === "saving"}
-        className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-ink disabled:opacity-60"
+        className="mt-10 bg-oxblood px-8 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep disabled:opacity-60"
       >
-        {status === "saving" ? "Sending..." : "Send Message"}
-        {status !== "saving" && <ArrowUpRight size={15} />}
+        {status === "saving" ? "Sending..." : "Send message"}
       </button>
+      <p className="mt-5 max-w-md text-[13px] leading-relaxed text-muted">
+        Do not send passwords or sensitive documents through this form. Sending a
+        message does not make you a client.
+      </p>
     </form>
   );
 }

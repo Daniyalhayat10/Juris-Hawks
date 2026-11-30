@@ -63,64 +63,64 @@ export default function PracticeAreaFormFields({
     <form onSubmit={onSubmit} className="max-w-2xl space-y-5">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="mb-1.5 block text-xs text-stone">Name</label>
+          <label className="mb-1.5 block text-xs text-muted">Name</label>
           <input
             required
             value={form.name}
             onChange={(e) => set("name", e.target.value)}
-            className="w-full rounded-lg border border-panel-line bg-panel px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs text-stone">Slug</label>
+          <label className="mb-1.5 block text-xs text-muted">Slug</label>
           <input
             required
             value={form.slug}
             onChange={(e) => set("slug", e.target.value)}
-            className="w-full rounded-lg border border-panel-line bg-panel px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
           />
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs text-stone">Eyebrow</label>
+        <label className="mb-1.5 block text-xs text-muted">Eyebrow</label>
         <input
           value={form.eyebrow}
           onChange={(e) => set("eyebrow", e.target.value)}
-          className="w-full rounded-lg border border-panel-line bg-panel px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
         />
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs text-stone">Short Description</label>
+        <label className="mb-1.5 block text-xs text-muted">Short Description</label>
         <textarea
           required
           rows={2}
           value={form.shortDescription}
           onChange={(e) => set("shortDescription", e.target.value)}
-          className="w-full rounded-lg border border-panel-line bg-panel px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
         />
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs text-stone">Overview</label>
+        <label className="mb-1.5 block text-xs text-muted">Overview</label>
         <textarea
           required
           rows={6}
           value={form.overview}
           onChange={(e) => set("overview", e.target.value)}
-          className="w-full rounded-lg border border-panel-line bg-panel px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
         />
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="mb-1.5 block text-xs text-stone">Order</label>
+          <label className="mb-1.5 block text-xs text-muted">Order</label>
           <input
             type="number"
             value={form.order}
             onChange={(e) => set("order", Number(e.target.value))}
-            className="w-full rounded-lg border border-panel-line bg-panel px-3.5 py-2.5 text-sm outline-none focus:border-gold"
+            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
           />
         </div>
         <div className="flex items-end gap-2 pb-2.5">
@@ -130,7 +130,7 @@ export default function PracticeAreaFormFields({
             onChange={(e) => set("published", e.target.checked)}
             className="h-4 w-4"
           />
-          <label className="text-sm text-stone">Published</label>
+          <label className="text-sm text-muted">Published</label>
         </div>
       </div>
 
@@ -140,7 +140,7 @@ export default function PracticeAreaFormFields({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-gold px-5 py-2.5 text-sm font-medium text-ink disabled:opacity-60"
+          className="rounded-lg bg-oxblood px-5 py-2.5 text-sm font-medium text-paper disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save"}
         </button>

@@ -23,11 +23,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const session = await getSession();
 
   return (
-    <div className="flex min-h-screen bg-ink">
-      <aside className="hidden w-64 shrink-0 border-r border-panel-line bg-panel sm:block">
-        <div className="border-b border-panel-line px-6 py-6">
+    <div className="flex min-h-screen bg-paper">
+      <aside className="hidden w-64 shrink-0 border-r border-line bg-paper-deep sm:block">
+        <div className="border-b border-line px-6 py-6">
           <div className="font-display text-xl">Ali Raza</div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+          <div className="font-sans text-[10px] uppercase tracking-[0.2em] text-oxblood">
             Chambers Admin
           </div>
         </div>
@@ -36,15 +36,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-stone transition-colors hover:bg-ink hover:text-white"
+              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-paper hover:text-ink"
             >
               <item.icon size={16} />
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="mt-auto border-t border-panel-line p-4">
-          <div className="mb-2 px-1 text-xs text-stone">{session?.name}</div>
+        <div className="mt-auto border-t border-line p-4">
+          <div className="mb-2 px-1 text-xs text-muted">{session?.name}</div>
           <LogoutButton />
         </div>
       </aside>

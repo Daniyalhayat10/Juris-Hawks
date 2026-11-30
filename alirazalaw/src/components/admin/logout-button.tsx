@@ -13,7 +13,7 @@ export default function LogoutButton() {
   return (
     <button
       onClick={onLogout}
-      className="flex w-full items-center gap-2 rounded-lg border border-panel-line px-3 py-2 text-xs text-stone transition-colors hover:text-white"
+      className="flex w-full items-center gap-2 rounded-lg border border-line px-3 py-2 text-xs text-muted transition-colors hover:text-ink"
     >
       <LogOut size={14} /> Sign out
     </button>

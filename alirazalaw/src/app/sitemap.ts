@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const staticRoutes = [
-    "", "about", "practice-areas", "team", "insights", "contact", "faq", "privacy", "terms",
+    "", "about", "practice-areas", "insights", "contact", "faq", "privacy", "terms",
   ].map((path) => ({
     url: `${BASE_URL}/${path}`.replace(/\/$/, "") || BASE_URL,
     lastModified: new Date(),

@@ -1,85 +1,93 @@
+import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
+import PageHeader from "@/components/ui/page-header";
 
-export const metadata: Metadata = { title: "About" };
-
-const TIMELINE = [
-  { year: "2011", label: "Called to the Bar" },
-  { year: "2015", label: "First reported constitutional matter, Islamabad High Court" },
-  { year: "2019", label: "Began representing clients in PECA / cyber crime proceedings" },
-  { year: "2022", label: "Enrolled as Advocate, Supreme Court of Pakistan" },
-];
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Ali Raza Rao is an advocate in Islamabad and a senior partner at Juris Hawks, Advocates & Corporate Counsel.",
+};
 
 export default function AboutPage() {
   return (
-    <main className="pt-40 pb-24 sm:pt-48">
-      <div className="mx-auto max-w-3xl px-6 sm:px-10">
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">About</div>
-        <h1 className="mt-3 font-display text-5xl leading-tight tracking-tight sm:text-6xl">
-          A practice built on
-          <br /> preparation, not volume.
-        </h1>
+    <main>
+      <PageHeader
+        number="01"
+        label="About"
+        title={
+          <>
+            Ali Raza Rao, <em className="italic">advocate.</em>
+          </>
+        }
+      />
 
-        <div className="mt-10 space-y-6 text-base leading-relaxed text-white/80">
-          <p>
-            Ali Raza began practising law in Islamabad in 2011. What started
-            as general civil and criminal work narrowed, over a decade, into
-            a focused docket: constitutional petitions, criminal defence,
-            cyber crime under PECA, and corporate advisory for companies
-            operating in Pakistan.
-          </p>
-          <p>
-            That narrowing was deliberate. A lawyer carrying too many
-            matters at once inevitably prepares some of them less
-            thoroughly than others. The clients who come to this chambers
-            are usually facing something consequential, a criminal charge,
-            a regulatory dispute, a constitutional question, and they need
-            counsel who has read every page of the file, not just the
-            summary.
-          </p>
-          <p>
-            Today the practice sits before the Supreme Court of Pakistan,
-            the Islamabad High Court, and a range of specialised tribunals,
-            representing individuals, companies, and, where a matter
-            crosses borders, foreign clients with interests in Pakistan.
-          </p>
-        </div>
-
-        <div className="mt-16 border-t border-panel-line pt-12">
-          <h2 className="font-display text-2xl">Timeline</h2>
-          <div className="mt-8 space-y-6">
-            {TIMELINE.map((t) => (
-              <div key={t.year} className="flex gap-6">
-                <span className="w-14 shrink-0 font-mono text-sm text-gold-bright">{t.year}</span>
-                <span className="text-sm text-white/80">{t.label}</span>
-              </div>
-            ))}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto grid max-w-[1240px] gap-14 px-6 sm:px-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+          <div className="relative aspect-[3/4] w-full max-w-[400px] bg-paper-deep">
+            <Image
+              src="/images/hero-portrait.jpg"
+              alt="Portrait of Ali Raza Rao"
+              fill
+              sizes="(min-width: 1024px) 400px, 90vw"
+              className="object-cover object-top"
+            />
           </div>
-        </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 border-t border-panel-line pt-12 sm:grid-cols-3">
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-gold">Mission</div>
-            <p className="mt-2 text-sm leading-relaxed text-stone">
-              Represent every client as though their matter were the only
-              one on the docket.
+          <div className="max-w-2xl space-y-6 text-[18px] leading-relaxed text-ink-soft">
+            <p>
+              Ali Raza Rao is an advocate based in Islamabad and a senior partner at
+              Juris Hawks, Advocates &amp; Corporate Counsel. The office is in F-8
+              Markaz.
             </p>
-          </div>
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-gold">Approach</div>
-            <p className="mt-2 text-sm leading-relaxed text-stone">
-              Honest early advice, narrow well-argued positions, and
-              realistic timelines.
+            <p>
+              His work is mostly criminal defence, constitutional petitions,
+              corporate advice and cyber crime cases. The practice also takes on
+              tax, banking, family, civil, service and regulatory matters, and acts
+              for clients who live abroad.
             </p>
-          </div>
-          <div>
-            <div className="font-mono text-[11px] uppercase tracking-wider text-gold">Standard</div>
-            <p className="mt-2 text-sm leading-relaxed text-stone">
-              Every filing prepared as if it will be read by a judge who
-              reads everything.
+            <p>
+              He teaches as well. In October 2025 the ECO Postal Staff College
+              invited him to lecture probationary officers on the Federal
+              Investigation Agency Act, 1974.
             </p>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section className="border-t border-line bg-paper-deep py-16 sm:py-24">
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 sm:px-10 md:grid-cols-2">
+          <div className="relative aspect-[3/2] overflow-hidden bg-paper">
+            <Image
+              src="/images/office-desk.jpg"
+              alt="Ali Raza Rao at his desk"
+              fill
+              sizes="(min-width: 768px) 600px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col justify-center">
+            <div className="label text-muted">The office</div>
+            <p className="display mt-5 text-[clamp(2rem,3.6vw,3rem)]">
+              Office 34, Main Johar Road, near PSO, F-8 Markaz, Islamabad.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/contact"
+                className="bg-oxblood px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep"
+              >
+                Book a consultation
+              </Link>
+              <a
+                href="tel:+923421000004"
+                className="border border-ink/30 px-6 py-3 text-[15px] transition-colors hover:border-ink"
+              >
+                0342 1000004
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

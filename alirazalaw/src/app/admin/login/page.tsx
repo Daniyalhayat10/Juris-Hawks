@@ -30,45 +30,45 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ink px-6 pt-24">
+    <main className="flex min-h-screen items-center justify-center bg-paper px-6 pt-24">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="font-display text-2xl">Ali Raza</div>
-          <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+          <div className="mt-1 font-sans text-[11px] uppercase tracking-[0.2em] text-oxblood">
             Chambers Admin
           </div>
         </div>
-        <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-panel-line bg-panel p-8">
+        <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-line bg-paper-deep p-8">
           <div>
-            <label className="mb-1.5 block text-xs text-stone">Email</label>
+            <label className="mb-1.5 block text-xs text-muted">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-panel-line bg-ink px-3.5 py-2.5 text-sm text-white outline-none focus:border-gold"
+              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-oxblood"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs text-stone">Password</label>
+            <label className="mb-1.5 block text-xs text-muted">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-panel-line bg-ink px-3.5 py-2.5 text-sm text-white outline-none focus:border-gold"
+              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-oxblood"
             />
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-gold px-4 py-2.5 text-sm font-medium text-ink transition-opacity disabled:opacity-60"
+            className="w-full rounded-lg bg-oxblood px-4 py-2.5 text-sm font-medium text-paper transition-opacity disabled:opacity-60"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
-        <p className="mt-4 text-center text-xs text-stone/60">
+        <p className="mt-4 text-center text-xs text-muted">
           Seed credentials: admin@alirazalaw.pk / ChangeMe123!
         </p>
       </div>

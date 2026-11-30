@@ -3,8 +3,8 @@ import { practiceAreas } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import PageHeader from "@/components/ui/page-header";
 
 export const dynamic = "force-dynamic";
 
@@ -33,76 +33,87 @@ export default async function PracticeAreaDetail({
   const area = await getArea(slug);
   if (!area || !area.published) notFound();
 
-  const process: string[] = JSON.parse(area.processSteps || "[]");
+  const steps: string[] = JSON.parse(area.processSteps || "[]");
   const faqs: { q: string; a: string }[] = JSON.parse(area.faqs || "[]");
-  const notable: string[] = JSON.parse(area.notableMatters || "[]");
+  const matters: string[] = JSON.parse(area.notableMatters || "[]");
 
   return (
-    <main className="pt-40 pb-24 sm:pt-48">
-      <div className="mx-auto max-w-3xl px-6 sm:px-10">
-        <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">{area.eyebrow}</div>
-        <h1 className="mt-3 font-display text-5xl leading-tight tracking-tight sm:text-6xl">
-          {area.name}
-        </h1>
-        <p className="mt-6 text-lg leading-relaxed text-stone">{area.shortDescription}</p>
+    <main>
+      <PageHeader
+        number="02"
+        label={area.eyebrow}
+        title={area.name}
+        intro={area.shortDescription}
+      />
 
-        <div className="mt-12 space-y-4 border-t border-panel-line pt-12">
-          <h2 className="font-display text-2xl">Overview</h2>
-          <p className="whitespace-pre-line text-base leading-relaxed text-white/80">{area.overview}</p>
-        </div>
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto grid max-w-[1240px] gap-16 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <aside className="lg:sticky lg:top-36 lg:self-start">
+            <div className="label text-muted">Talk to us</div>
+            <a href="tel:+923421000004" className="display mt-4 block text-3xl hover:text-oxblood">
+              0342 1000004
+            </a>
+            <Link
+              href="/contact"
+              className="mt-6 inline-block bg-oxblood px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep"
+            >
+              Book a consultation
+            </Link>
+            <p className="mt-6 max-w-xs text-[14px] leading-relaxed text-muted">
+              This page is general information about the area of law. It is not
+              advice on your case.
+            </p>
+          </aside>
 
-        {process.length > 0 && (
-          <div className="mt-14 border-t border-panel-line pt-12">
-            <h2 className="font-display text-2xl">How It Typically Proceeds</h2>
-            <ol className="mt-6 space-y-4">
-              {process.map((step, i) => (
-                <li key={i} className="flex gap-4">
-                  <span className="font-mono text-sm text-gold-bright">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-sm leading-relaxed text-white/80">{step}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-
-        {notable.length > 0 && (
-          <div className="mt-14 border-t border-panel-line pt-12">
-            <h2 className="font-display text-2xl">Representative Matters</h2>
-            <ul className="mt-6 space-y-3">
-              {notable.map((m, i) => (
-                <li key={i} className="text-sm leading-relaxed text-white/80">&mdash; {m}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {faqs.length > 0 && (
-          <div className="mt-14 border-t border-panel-line pt-12">
-            <h2 className="font-display text-2xl">Frequently Asked Questions</h2>
-            <div className="mt-6 space-y-6">
-              {faqs.map((f, i) => (
-                <div key={i}>
-                  <div className="font-medium text-white">{f.q}</div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-stone">{f.a}</p>
-                </div>
+          <div>
+            <h2 className="display text-3xl sm:text-4xl">Overview</h2>
+            <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink-soft">
+              {area.overview.split("\n\n").map((p, i) => (
+                <p key={i}>{p}</p>
               ))}
             </div>
-          </div>
-        )}
 
-        <div className="mt-16 flex items-center justify-between rounded-2xl border border-panel-line bg-panel p-7">
-          <div>
-            <div className="font-display text-xl">Discuss a {area.name.toLowerCase()} matter</div>
-            <div className="mt-1 text-sm text-stone">Consultations are conducted directly with Ali Raza.</div>
+            {steps.length > 0 && (
+              <div className="mt-16">
+                <h2 className="display text-3xl sm:text-4xl">How a case usually runs</h2>
+                <ol className="mt-6 border-t border-ink/80">
+                  {steps.map((s, i) => (
+                    <li key={i} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5">
+                      <span className="label pt-1.5 text-oxblood">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-[17px] leading-snug text-ink">{s}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {matters.length > 0 && (
+              <div className="mt-16">
+                <h2 className="display text-3xl sm:text-4xl">Matters</h2>
+                <ul className="mt-6 space-y-3 text-[17px] text-ink-soft">
+                  {matters.map((m, i) => (
+                    <li key={i}>{m}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {faqs.length > 0 && (
+              <div className="mt-16">
+                <h2 className="display text-3xl sm:text-4xl">Common questions</h2>
+                <div className="mt-6 border-t border-ink/80">
+                  {faqs.map((f, i) => (
+                    <div key={i} className="border-b border-line py-6">
+                      <div className="display text-2xl">{f.q}</div>
+                      <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-soft">{f.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
-          <Link
-            href="/contact"
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-ink"
-          >
-            Book Consultation <ArrowUpRight size={14} />
-          </Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }
