@@ -1,0 +1,109 @@
+# Ali Raza — Advocate, Supreme Court of Pakistan
+
+Premium Next.js 15 website and CMS for Ali Raza's law practice, Islamabad.
+
+## Stack
+
+- **Next.js 15** (App Router, React 19, TypeScript)
+- **Tailwind CSS v4** — custom design tokens (deep ink navy, antique gold, deep emerald, Fraunces serif display + Inter body + JetBrains Mono for labels)
+- **Framer Motion** — page and scroll animations
+- **Drizzle ORM** + **better-sqlite3** — live database, zero external services required to run locally
+- **jose** — JWT session auth for the admin panel (httpOnly cookies)
+- **Zod** — form/API validation
+
+## Getting started
+
+```bash
+npm install
+npm run db:migrate   # applies the schema to a fresh sqlite.db
+npm run db:seed      # loads practice areas, team, articles, testimonials, admin user
+npm run dev
+```
+
+Visit `http://localhost:3000` for the public site and `http://localhost:3000/admin/login` for the CMS.
+
+**Seed admin login:** `admin@alirazalaw.pk` / `ChangeMe123!` — change this immediately after first login (or edit `src/db/seed.ts` before seeding).
+
+## Project structure
+
+```
+src/
+  app/
+    (site)/              # public pages — share Navbar + Footer via layout.tsx
+      page.tsx            # homepage
+      about/
+      practice-areas/
+        [slug]/           # dynamic practice area detail pages
+      team/
+      contact/
+    admin/
+      login/              # outside the auth-gated layout
+      (dashboard)/         # sidebar shell, protected by middleware.ts
+        practice-areas/    # full CRUD — the pattern to replicate for other content types
+        team/ articles/ testimonials/ messages/   # listing views (read-only for now)
+    api/
+      auth/                # login / logout (sets the session cookie)
+      admin/practice-areas/ # CRUD API used by the admin panel
+      contact/             # public contact form submission endpoint
+  components/
+    home/                  # hero, trust metrics, practice area grid, testimonials, CTAs
+    layout/                # navbar, footer
+    admin/                 # admin form + logout button
+    contact/               # contact form
+  db/
+    schema.ts              # all Drizzle models (practice areas, team, articles, testimonials, contact, admin users)
+    index.ts                # DB client — see comment for the Postgres/Supabase swap
+    seed.ts                 # seed data with real, rewritten copy
+  lib/
+    auth.ts                 # session create/read/destroy
+    utils.ts
+  middleware.ts              # protects /admin/* except /admin/login
+```
+
+## Moving to a live production database (Supabase/Postgres)
+
+Everything is written against Drizzle's query builder, so the swap is small:
+
+1. Create a Supabase project (or any Postgres instance) and grab the connection string.
+2. In `src/db/index.ts`, replace the `better-sqlite3` driver with `drizzle-orm/postgres-js`:
+   ```ts
+   import { drizzle } from "drizzle-orm/postgres-js";
+   import postgres from "postgres";
+   const client = postgres(process.env.DATABASE_URL!);
+   export const db = drizzle(client, { schema });
+   ```
+3. In `src/db/schema.ts`, change `sqliteTable` imports to `pgTable` from `drizzle-orm/pg-core` (column type names carry over almost 1:1 — `integer`, `text`, `boolean` instead of SQLite's `integer(..., { mode: "boolean" })`).
+4. In `drizzle.config.ts`, change `dialect: "sqlite"` to `dialect: "postgresql"` and point `dbCredentials.url` at `DATABASE_URL`.
+5. Run `npx drizzle-kit generate && npx drizzle-kit migrate`, then `npm run db:seed`.
+
+No query call sites change — every `db.select().from(...)` in the app stays exactly as written.
+
+## What's built vs. what's next
+
+**Fully built and live:**
+- Homepage (cinematic hero, trust metrics, practice area index, about teaser, testimonials carousel, quick court access, contact CTA)
+- Practice Areas — public index + dynamic detail pages (overview, process, FAQs, notable matters) for all 12 areas, **plus full admin CRUD** (create/edit/delete)
+- Team, About, Contact (working form → saves to DB → shows in admin inbox), FAQ, Privacy, Terms
+- Insights — public article index + reader pages, pulling from the DB, with Article schema markup
+- Custom 404 page
+- Dynamic `sitemap.xml` and `robots.ts`, generated from live DB content
+- `LegalService` JSON-LD on every page (site-wide), `FAQPage` schema on `/faq`, `Article` schema on each insight
+- Floating WhatsApp button (verified number, discreet placement, doesn't block mobile content)
+- Admin auth (JWT session, protected routes via middleware)
+- Admin dashboard with live content counts
+
+**Scaffolded, ready to extend:**
+- Team / Articles / Testimonials admin panels currently show read-only lists. Wiring up full create/edit forms is a direct copy of the Practice Areas pattern (`src/components/admin/practice-area-form.tsx` + the two API route files) — a quick follow-up.
+- Individual practice-area landing pages currently share one template; a flagship visual treatment for Cyber Crime (network visuals, evidence timeline) can be layered on top of the same data model without touching the schema.
+- Search across practice areas and insights is not yet built.
+
+**Deliberately not built, and why:**
+- No GSAP/Lenis — Framer Motion already covers every motion effect asked for (scroll reveals, parallax, cursor response); running three animation libraries side by side would bloat the bundle for no visible gain.
+- No live Supabase/Postgres connection — this dev environment can't reach external DB hosts. SQLite is a drop-in stand-in; the swap to Postgres is documented above and touches two files.
+- No fabricated case outcomes, client names, awards, or statistics anywhere in the copy — only what was actually provided (name, bar status, contact details, practice areas) is presented as fact.
+
+## Design notes
+
+- Palette: deep ink (`#0b0f14`), antique gold (`#b08d57`), deep emerald (`#1f4d3d`), warm paper (`#f6f3ec`) — see `src/app/globals.css` `@theme` block.
+- Typography: Fraunces (display/serif headlines), Inter (body), JetBrains Mono (eyebrows, labels, credentials) — deliberately unusual for a law firm, ties "legal precision" to a modern editorial register.
+- Signature motif: the **docket strip** — a thin credential ticker styled after a court docket header, used under the hero and repeated in the footer for Quick Court Access.
