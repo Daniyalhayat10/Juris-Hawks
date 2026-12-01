@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Reveal from "@/components/ui/reveal";
+import MaskLines from "@/components/ui/mask-lines";
 
 export default function Lecture() {
   return (
@@ -28,9 +29,10 @@ export default function Lecture() {
                 <span className="h-px w-10 bg-line" />
                 <span>Teaching</span>
               </div>
-              <h2 className="display mt-8 text-[clamp(2.2rem,4.4vw,3.8rem)]">
-                He teaches the law too.
-              </h2>
+              <MaskLines
+                className="display mt-8 text-[clamp(2.6rem,5.4vw,4.8rem)]"
+                lines={["He teaches", <em key="t" className="italic">the law too.</em>]}
+              />
               <p className="mt-6 text-[17px] leading-relaxed text-ink-soft">
                 The ECO Postal Staff College in Islamabad asked Ali Raza Rao to
                 lecture probationary officers of the 35th Specialized Training

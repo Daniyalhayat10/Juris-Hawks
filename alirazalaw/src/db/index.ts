@@ -1,14 +1,21 @@
-import { drizzle } from "drizzle-orm/better-sqlite3";
-import Database from "better-sqlite3";
-import path from "path";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import * as schema from "./schema";
 
-// Local SQLite file for development. To go live on Supabase/Postgres later,
-// swap this file's contents for `drizzle-orm/postgres-js` + a `postgres()`
-// client pointed at your DATABASE_URL — the schema.ts models translate
-// directly (sqliteTable -> pgTable) and every query call site is unchanged.
-const sqlite = new Database(path.join(process.cwd(), "sqlite.db"));
-sqlite.pragma("journal_mode = WAL");
-sqlite.pragma("foreign_keys = ON");
+// Postgres (Supabase). Set DATABASE_URL in .env.local and in Vercel.
+// Use the pooled "Transaction" connection string from Supabase. That mode
+// does not support prepared statements, so they are switched off.
+const url = process.env.DATABASE_URL;
+if (!url) {
+  throw new Error("DATABASE_URL is not set. Add it to .env.local (see .env.example).");
+}
 
-export const db = drizzle(sqlite, { schema });
+const globalForDb = globalThis as unknown as { pg?: ReturnType<typeof postgres> };
+
+const client =
+  globalForDb.pg ??
+  postgres(url, { prepare: false, max: process.env.NODE_ENV === "production" ? 1 : 5 });
+
+if (process.env.NODE_ENV !== "production") globalForDb.pg = client;
+
+export const db = drizzle(client, { schema });

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/ui/reveal";
+import MaskLines from "@/components/ui/mask-lines";
 
 const ITEMS = [
   "Any FIR, complaint, notice, summons or court order you have received.",
@@ -18,9 +19,10 @@ export default function BringList() {
             <span className="h-px w-10 bg-line" />
             <span>Before you come in</span>
           </div>
-          <h2 className="display mt-8 text-[clamp(2.2rem,4.6vw,4rem)]">
-            What to bring to the first meeting.
-          </h2>
+          <MaskLines
+            className="display mt-8 text-[clamp(2.6rem,5.4vw,4.8rem)]"
+            lines={["What to bring", <em key="b" className="italic">to the first meeting.</em>]}
+          />
           <Link
             href="/contact"
             className="mt-10 inline-block bg-oxblood px-7 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep"

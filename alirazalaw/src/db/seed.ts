@@ -1,4 +1,6 @@
-import { db } from "./index";
+import { config } from "dotenv";
+config({ path: ".env.local" });
+config();
 import {
   practiceAreas,
   teamMembers,
@@ -234,6 +236,7 @@ const AREAS: Area[] = [
 ];
 
 async function seed() {
+  const { db } = await import("./index");
   console.log("Seeding database...");
 
   // Start clean so this can be run again safely.

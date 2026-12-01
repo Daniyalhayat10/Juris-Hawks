@@ -24,7 +24,7 @@ const SITE = [
 
 export default function Footer() {
   return (
-    <footer className="bg-night text-on-night">
+    <footer className="grain bg-night text-on-night">
       <div className="mx-auto max-w-[1240px] px-6 pt-20 sm:px-10">
         <div className="display max-w-3xl text-[clamp(2.4rem,5.4vw,4.6rem)]">
           Facing a case or a notice? Call before you reply to anyone.
@@ -113,7 +113,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-night-line py-8 text-[13px] text-on-night-muted sm:flex-row sm:items-center sm:justify-between">
+        <div
+          aria-hidden
+          className="display mt-20 select-none overflow-hidden whitespace-nowrap text-center text-[clamp(3rem,12.6vw,13rem)] leading-[0.8] tracking-[-0.035em] text-on-night/95"
+        >
+          Ali Raza Rao
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-night-line py-8 text-[13px] text-on-night-muted sm:flex-row sm:items-center sm:justify-between">
           <span>&copy; {new Date().getFullYear()} Ali Raza Rao, Advocate. Islamabad.</span>
           <span className="max-w-xl sm:text-right">
             This website gives general information, not legal advice. Reading it does

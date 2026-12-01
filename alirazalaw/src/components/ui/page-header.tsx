@@ -1,3 +1,5 @@
+import MaskLines from "@/components/ui/mask-lines";
+
 export default function PageHeader({
   number,
   label,
@@ -17,9 +19,11 @@ export default function PageHeader({
           <span className="h-px w-10 bg-line" />
           <span>{label}</span>
         </div>
-        <h1 className="display mt-8 max-w-4xl text-[clamp(2.6rem,6.2vw,5.4rem)] text-ink">
-          {title}
-        </h1>
+        <MaskLines
+          as="h1"
+          className="display mt-8 max-w-5xl text-[clamp(3rem,7.4vw,6.6rem)] text-ink"
+          lines={[title]}
+        />
         {intro && (
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-ink-soft">{intro}</p>
         )}

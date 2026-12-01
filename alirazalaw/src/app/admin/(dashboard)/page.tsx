@@ -1,10 +1,10 @@
 import { db } from "@/db";
 import { practiceAreas, teamMembers, articles, testimonials, contactSubmissions } from "@/db/schema";
 import { eq, sql } from "drizzle-orm";
-import { SQLiteTable } from "drizzle-orm/sqlite-core";
+import type { PgTable } from "drizzle-orm/pg-core";
 import Link from "next/link";
 
-async function count(table: SQLiteTable) {
+async function count(table: PgTable) {
   const [row] = await db.select({ count: sql<number>`count(*)` }).from(table);
   return Number(row?.count ?? 0);
 }

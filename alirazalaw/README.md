@@ -7,7 +7,7 @@ Premium Next.js 15 website and CMS for Ali Raza's law practice, Islamabad.
 - **Next.js 15** (App Router, React 19, TypeScript)
 - **Tailwind CSS v4** — custom design tokens (deep ink navy, antique gold, deep emerald, Fraunces serif display + Inter body + JetBrains Mono for labels)
 - **Framer Motion** — page and scroll animations
-- **Drizzle ORM** + **better-sqlite3** — live database, zero external services required to run locally
+- **Drizzle ORM** + **Postgres** (Supabase) via `postgres-js`
 - **jose** — JWT session auth for the admin panel (httpOnly cookies)
 - **Zod** — form/API validation
 
@@ -15,7 +15,7 @@ Premium Next.js 15 website and CMS for Ali Raza's law practice, Islamabad.
 
 ```bash
 npm install
-npm run db:migrate   # applies the schema to a fresh sqlite.db
+npm run db:migrate   # applies the schema to the database in DATABASE_URL
 npm run db:seed      # loads practice areas, team, articles, testimonials, admin user
 npm run dev
 ```
@@ -65,15 +65,7 @@ src/
 Everything is written against Drizzle's query builder, so the swap is small:
 
 1. Create a Supabase project (or any Postgres instance) and grab the connection string.
-2. In `src/db/index.ts`, replace the `better-sqlite3` driver with `drizzle-orm/postgres-js`:
-   ```ts
-   import { drizzle } from "drizzle-orm/postgres-js";
-   import postgres from "postgres";
-   const client = postgres(process.env.DATABASE_URL!);
-   export const db = drizzle(client, { schema });
-   ```
-3. In `src/db/schema.ts`, change `sqliteTable` imports to `pgTable` from `drizzle-orm/pg-core` (column type names carry over almost 1:1 — `integer`, `text`, `boolean` instead of SQLite's `integer(..., { mode: "boolean" })`).
-4. In `drizzle.config.ts`, change `dialect: "sqlite"` to `dialect: "postgresql"` and point `dbCredentials.url` at `DATABASE_URL`.
+(Already done in v4: the code now runs on Postgres. Steps 2 to 4 of the old swap no longer apply.)
 5. Run `npx drizzle-kit generate && npx drizzle-kit migrate`, then `npm run db:seed`.
 
 No query call sites change — every `db.select().from(...)` in the app stays exactly as written.
@@ -99,7 +91,7 @@ No query call sites change — every `db.select().from(...)` in the app stays ex
 
 **Deliberately not built, and why:**
 - No GSAP/Lenis — Framer Motion already covers every motion effect asked for (scroll reveals, parallax, cursor response); running three animation libraries side by side would bloat the bundle for no visible gain.
-- No live Supabase/Postgres connection — this dev environment can't reach external DB hosts. SQLite is a drop-in stand-in; the swap to Postgres is documented above and touches two files.
+- The database is Postgres. Locally and on Vercel it reads `DATABASE_URL` (Supabase pooled connection string).
 - No fabricated case outcomes, client names, awards, or statistics anywhere in the copy — only what was actually provided (name, bar status, contact details, practice areas) is presented as fact.
 
 ## Design notes
@@ -116,3 +108,13 @@ No query call sites change — every `db.select().from(...)` in the app stays ex
 - Nothing on the site states a number, year count, case result, award or client quote. Add real ones from the admin panel when they are confirmed.
 - The bar enrolment and court admissions line is deliberately left out until Ali confirms it. Older material says "Advocate High Court", so check before publishing.
 - Re-running `npm run db:seed` resets practice areas, team, categories and the admin user. It does not delete contact messages.
+
+## Motion layer (v3)
+Lenis smooth scroll, a once-per-session intro curtain, masked headline reveals, scroll-driven word reveal, a pinned horizontal press gallery, a marquee ticker, film grain on dark sections and a cursor ring on desktop. All of it is switched off for visitors with reduced-motion set. Files: `components/layout/{smooth-scroll,intro,cursor}.tsx`, `components/ui/{mask-lines,scroll-words,ticker}.tsx`.
+
+
+## Database and deploy (v4)
+1. Create a Supabase project. Copy the Transaction pooler connection string.
+2. Put it in `.env.local` as `DATABASE_URL=...` (see `.env.example`), plus a long random `SESSION_SECRET`.
+3. `npm run db:migrate` then `npm run db:seed`.
+4. Vercel: import the repo, set Root Directory to `alirazalaw`, add `DATABASE_URL` and `SESSION_SECRET` as environment variables, deploy.

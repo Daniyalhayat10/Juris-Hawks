@@ -8,6 +8,7 @@ import MediaWall from "@/components/home/media-wall";
 import Lecture from "@/components/home/lecture";
 import BringList from "@/components/home/bring-list";
 import Courts from "@/components/home/courts";
+import Ticker from "@/components/ui/ticker";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ export default async function HomePage() {
   return (
     <main>
       <Hero />
+      <Ticker />
       <Intro />
       <PracticeList areas={areas} />
       <MediaWall />

@@ -1,8 +1,7 @@
-import { sqliteTable, text, integer } from "drizzle-orm/sqlite-core";
-import { sql } from "drizzle-orm";
+import { pgTable, text, integer, serial, boolean, timestamp } from "drizzle-orm/pg-core";
 
-export const practiceAreas = sqliteTable("practice_areas", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const practiceAreas = pgTable("practice_areas", {
+  id: serial("id").primaryKey(),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
   eyebrow: text("eyebrow").notNull().default("Practice Area"),
@@ -13,13 +12,13 @@ export const practiceAreas = sqliteTable("practice_areas", {
   notableMatters: text("notable_matters").notNull().default("[]"), // JSON string[]
   heroImage: text("hero_image"),
   order: integer("order").notNull().default(0),
-  published: integer("published", { mode: "boolean" }).notNull().default(true),
-  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
-  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  published: boolean("published").notNull().default(true),
+  createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { mode: "string" }).notNull().defaultNow(),
 });
 
-export const teamMembers = sqliteTable("team_members", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const teamMembers = pgTable("team_members", {
+  id: serial("id").primaryKey(),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
   designation: text("designation").notNull(),
@@ -31,17 +30,17 @@ export const teamMembers = sqliteTable("team_members", {
   image: text("image"),
   linkedin: text("linkedin"),
   order: integer("order").notNull().default(0),
-  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
 });
 
-export const categories = sqliteTable("categories", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const categories = pgTable("categories", {
+  id: serial("id").primaryKey(),
   slug: text("slug").notNull().unique(),
   name: text("name").notNull(),
 });
 
-export const articles = sqliteTable("articles", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const articles = pgTable("articles", {
+  id: serial("id").primaryKey(),
   slug: text("slug").notNull().unique(),
   title: text("title").notNull(),
   excerpt: text("excerpt").notNull(),
@@ -51,43 +50,43 @@ export const articles = sqliteTable("articles", {
   coverImage: text("cover_image"),
   authorName: text("author_name").notNull().default("Ali Raza"),
   readingTime: text("reading_time").notNull().default("4 min read"),
-  published: integer("published", { mode: "boolean" }).notNull().default(true),
-  publishedAt: text("published_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  published: boolean("published").notNull().default(true),
+  publishedAt: timestamp("published_at", { mode: "string" }).notNull().defaultNow(),
 });
 
-export const testimonials = sqliteTable("testimonials", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const testimonials = pgTable("testimonials", {
+  id: serial("id").primaryKey(),
   name: text("name").notNull(),
   role: text("role").notNull(),
   quote: text("quote").notNull(),
   rating: integer("rating").notNull().default(5),
   caseType: text("case_type").notNull(),
-  verified: integer("verified", { mode: "boolean" }).notNull().default(true),
+  verified: boolean("verified").notNull().default(true),
   order: integer("order").notNull().default(0),
 });
 
-export const contactSubmissions = sqliteTable("contact_submissions", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const contactSubmissions = pgTable("contact_submissions", {
+  id: serial("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull(),
   phone: text("phone"),
   practiceArea: text("practice_area"),
   message: text("message").notNull(),
   status: text("status").notNull().default("new"), // new | contacted | closed
-  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
 });
 
-export const adminUsers = sqliteTable("admin_users", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const adminUsers = pgTable("admin_users", {
+  id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
   name: text("name").notNull(),
   role: text("role").notNull().default("editor"), // admin | editor
-  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
 });
 
-export const trustMetrics = sqliteTable("trust_metrics", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
+export const trustMetrics = pgTable("trust_metrics", {
+  id: serial("id").primaryKey(),
   label: text("label").notNull(),
   value: integer("value").notNull(),
   suffix: text("suffix").notNull().default("+"),
