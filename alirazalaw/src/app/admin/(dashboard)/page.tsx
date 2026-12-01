@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { db } from "@/db";
 import { practiceAreas, teamMembers, articles, testimonials, contactSubmissions } from "@/db/schema";
 import { eq, sql } from "drizzle-orm";

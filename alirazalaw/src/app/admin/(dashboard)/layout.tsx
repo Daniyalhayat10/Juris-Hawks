@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import Link from "next/link";
 import { getSession } from "@/lib/auth";
 import LogoutButton from "@/components/admin/logout-button";
