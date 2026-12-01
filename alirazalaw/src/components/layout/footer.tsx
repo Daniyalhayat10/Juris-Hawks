@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const COURTS = [
@@ -28,25 +29,28 @@ export default function Footer() {
   return (
     <footer className="glow bg-night text-on-night">
       <div className="mx-auto max-w-[1240px] px-6 pt-20 sm:px-10">
-        <div className="display max-w-3xl text-[clamp(2.4rem,5.4vw,4.6rem)]">
-          Facing a case or a notice? Call before you reply to anyone.
+        <div className="mb-10 inline-block bg-paper p-3">
+          <Image src="/images/logo-shield.png" alt="Juris Hawks, Advocates & Corporate Counsel" width={349} height={460} className="h-24 w-auto" />
+        </div>
+        <div className="display max-w-3xl text-[clamp(2rem,4.4vw,3.6rem)]">
+          Received a notice or an FIR? Speak to us before you reply.
         </div>
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href="/contact"
-            className="rounded-full bg-white px-8 py-3.5 text-[15px] font-medium text-night transition-colors hover:bg-sky"
+            className="btn btn-light"
           >
             Book a consultation
           </Link>
           <a
             href="tel:+923421000004"
-            className="rounded-full border border-white/30 px-8 py-3.5 text-[15px] transition-colors hover:border-white hover:bg-white/10"
+            className="btn btn-ghost-light"
           >
             0342 1000004
           </a>
         </div>
 
-        <div className="mt-20 grid gap-12 border-t border-night-line pt-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-10 border-t border-night-line pt-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="label text-gold">Office</div>
             <p className="mt-5 text-[15px] leading-relaxed text-on-night-muted">
@@ -115,12 +119,6 @@ export default function Footer() {
           </div>
         </div>
 
-        <div
-          aria-hidden
-          className="display mt-20 select-none overflow-hidden whitespace-nowrap text-center text-[clamp(3rem,12.6vw,13rem)] leading-[0.8] tracking-[-0.035em] text-on-night/95"
-        >
-          Ali Raza Rao
-        </div>
 
         <div className="flex flex-col gap-3 border-t border-night-line py-8 text-[13px] text-on-night-muted sm:flex-row sm:items-center sm:justify-between">
           <span>&copy; {new Date().getFullYear()} Ali Raza Rao, Advocate. Islamabad.</span>

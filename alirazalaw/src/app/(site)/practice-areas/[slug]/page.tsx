@@ -55,7 +55,7 @@ export default async function PracticeAreaDetail({
             </a>
             <Link
               href="/contact"
-              className="mt-6 inline-block rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep"
+              className="mt-6 inline-block btn btn-primary"
             >
               Book a consultation
             </Link>

@@ -1,30 +1,9 @@
 import Link from "next/link";
-import {
-  Gavel, Scale, Landmark, ShieldAlert, Building2, Receipt, Banknote, Users,
-  FileText, Handshake, Briefcase, Zap, Globe, ArrowRight,
-  type LucideIcon,
-} from "lucide-react";
 import Reveal from "@/components/ui/reveal";
-import MaskLines from "@/components/ui/mask-lines";
 
 type Area = { slug: string; name: string; eyebrow: string; shortDescription: string };
 
-const ICONS: Record<string, LucideIcon> = {
-  "criminal-law": Gavel,
-  "constitutional-law": Landmark,
-  "cyber-crime": ShieldAlert,
-  "corporate-law": Building2,
-  taxation: Receipt,
-  "banking-law": Banknote,
-  "family-law": Users,
-  "civil-litigation": FileText,
-  "arbitration-mediation": Handshake,
-  "service-matters": Briefcase,
-  "energy-telecom": Zap,
-  "foreign-representation": Globe,
-};
-
-/** Extra detail shown on a card, taken from Ali's own list of how the work breaks down. */
+/** Detail lines from Ali's own breakdown of the work. */
 const EXTRA: Record<string, string[]> = {
   "criminal-law": [
     "General criminal matters: Sessions, trial and magistrate courts",
@@ -32,17 +11,10 @@ const EXTRA: Record<string, string[]> = {
     "Case briefs and details",
   ],
   "corporate-law": ["Customs law", "Corporate law"],
-  taxation: ["Tax, including sales tax advice", "Banking and finance"],
+  taxation: ["Taxation, including sales tax advice", "Banking and finance"],
   "arbitration-mediation": ["Arbitration", "Mediation"],
   "energy-telecom": ["Media regulation, NEPRA, OGRA", "Energy and telecom sectors"],
 };
-
-/** Stretch the last card so the final row has no gap on wide screens. */
-function lastSpan(i: number, n: number) {
-  if (i !== n - 1) return "";
-  const rem = (n + 1) % 3; // criminal law takes two cells
-  return rem === 1 ? "lg:col-span-3" : rem === 2 ? "lg:col-span-2" : "";
-}
 
 const PRIORITY = ["criminal-law", "cyber-crime", "constitutional-law", "corporate-law"];
 
@@ -52,84 +24,81 @@ export default function PracticeList({ areas: all }: { areas: Area[] }) {
     return i === -1 ? PRIORITY.length : i;
   };
   const areas = [...all].sort((a, b) => rank(a.slug) - rank(b.slug));
-  return (
-    <section className="bg-paper py-24 sm:py-32">
-      <div className="mx-auto max-w-[1240px] px-6 sm:px-10">
-        <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-24">
-          <div>
-            <Reveal>
-              <div className="label flex items-center gap-4 text-muted">
-                <span className="text-accent">03</span>
-                <span className="h-px w-10 bg-line" />
-                <span>Practice areas</span>
-              </div>
-            </Reveal>
-            <MaskLines
-              className="display mt-6 text-[clamp(3rem,7vw,6.4rem)]"
-              lines={["Our practice", <em key="w" className="italic text-accent">areas.</em>]}
-            />
-          </div>
-          <Reveal delay={0.1}>
-            <p className="max-w-md text-lg leading-relaxed text-ink-soft lg:mt-28">
-              Criminal law leads the practice, with cyber crime, constitutional
-              and corporate work alongside it. Open any area to see how a case
-              usually runs.
-            </p>
-          </Reveal>
-        </div>
+  const [first, ...rest] = areas;
+  // Stretch the final card so the grid never ends with an empty cell.
+  const lgRem = (2 + rest.length) % 3;
+  const smOdd = (2 + rest.length) % 2 === 1;
+  const lastSpan = `${smOdd ? "sm:col-span-2" : ""} ${lgRem === 1 ? "lg:col-span-3" : lgRem === 2 ? "lg:col-span-2" : ""}`;
 
-        <ul className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {areas.map((a, i) => {
-            const Icon = ICONS[a.slug] ?? Scale;
-            const extra = EXTRA[a.slug];
-            const feature = a.slug === "criminal-law";
-            return (
-              <li key={a.slug} className={feature ? "md:col-span-2 lg:col-span-2" : lastSpan(i, areas.length)}>
-                <Reveal delay={(i % 3) * 0.05} className="h-full">
-                  <Link
-                    href={`/practice-areas/${a.slug}`}
-                    className={`group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-3xl border p-7 transition-all duration-300 hover:-translate-y-1 sm:p-8 ${
-                      feature
-                        ? "glow border-transparent bg-night text-on-night shadow-[0_30px_70px_-30px_rgba(8,21,48,0.7)]"
-                        : "border-line bg-white hover:border-accent hover:shadow-[0_24px_50px_-24px_rgba(33,88,255,0.45)]"
-                    }`}
-                  >
-                    <div>
-                      <span
-                        className={`grid h-12 w-12 place-items-center rounded-xl ${
-                          feature ? "bg-accent text-white" : "bg-paper-deep text-accent transition-colors group-hover:bg-accent group-hover:text-white"
-                        }`}
-                      >
-                        <Icon size={22} aria-hidden />
-                      </span>
-                      <div className={`label mt-6 ${feature ? "text-gold" : "text-accent"}`}>
-                        {feature ? "Main focus" : a.eyebrow}
-                      </div>
-                      <h3 className="display mt-2 text-[clamp(1.8rem,2.6vw,2.4rem)] leading-tight">{a.name}</h3>
-                      <p className={`mt-3 text-[15.5px] leading-relaxed ${feature ? "text-on-night-muted" : "text-ink-soft"}`}>
-                        {a.shortDescription}
-                      </p>
-                      {extra && (
-                        <ul className={`mt-5 space-y-2 text-[14.5px] ${feature ? "text-on-night" : "text-ink"}`}>
-                          {extra.map((t) => (
-                            <li key={t} className="flex gap-3">
-                              <span aria-hidden className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${feature ? "bg-sky" : "bg-accent"}`} />
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                    <span className={`inline-flex items-center gap-2 text-[14px] font-medium ${feature ? "text-sky" : "text-accent"}`}>
-                      Learn more
-                      <ArrowRight size={16} aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
-                  </Link>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ul>
+  return (
+    <section className="bg-paper-deep py-16 sm:py-24">
+      <div className="mx-auto max-w-[1240px] px-5 sm:px-10">
+        <Reveal>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="label eyebrow">Practice areas</div>
+              <h2 className="display mt-5 text-[clamp(2.1rem,4.6vw,3.8rem)]">Our practice areas</h2>
+            </div>
+            <p className="max-w-md text-[16px] leading-relaxed text-ink-soft">
+              Criminal law is the main focus of the practice. Cyber crime, constitutional and corporate
+              matters sit alongside it.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {first && (
+            <Link
+              href={`/practice-areas/${first.slug}`}
+              className="glow group flex flex-col justify-between gap-10 bg-night p-7 text-on-night sm:col-span-2 sm:p-9"
+            >
+              <div>
+                <div className="label text-gold">Main focus</div>
+                <h3 className="display mt-3 text-[clamp(1.9rem,3vw,2.6rem)]">{first.name}</h3>
+                <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-on-night-muted">{first.shortDescription}</p>
+                {EXTRA[first.slug] && (
+                  <ul className="mt-5 space-y-2 text-[15px]">
+                    {EXTRA[first.slug].map((t) => (
+                      <li key={t} className="flex gap-3">
+                        <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-gold" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <span className="text-[14.5px] font-medium text-sky">
+                Learn more <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+              </span>
+            </Link>
+          )}
+          {rest.map((a, idx) => (
+            <Link
+              key={a.slug}
+              href={`/practice-areas/${a.slug}`}
+              className={`group flex flex-col justify-between gap-8 bg-white p-7 transition-colors hover:bg-paper sm:p-8 ${idx === rest.length - 1 ? lastSpan : ""}`}
+            >
+              <div>
+                <div className="label text-gold">{a.eyebrow}</div>
+                <h3 className="display mt-3 text-[1.7rem] leading-tight">{a.name}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">{a.shortDescription}</p>
+                {EXTRA[a.slug] && (
+                  <ul className="mt-4 space-y-1.5 text-[14.5px] text-ink">
+                    {EXTRA[a.slug].map((t) => (
+                      <li key={t} className="flex gap-3">
+                        <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-gold" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <span className="text-[14.5px] font-medium text-accent">
+                Learn more <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+              </span>
+            </Link>
+          ))}
+        </div>
       </div>
     </section>
   );

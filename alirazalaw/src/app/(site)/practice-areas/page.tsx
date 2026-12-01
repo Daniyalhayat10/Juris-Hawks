@@ -27,7 +27,7 @@ export default async function PracticeAreasPage() {
         label="Practice areas"
         title={
           <>
-            Twelve areas of law, <em className="italic">one office.</em>
+            Twelve areas of law, <span className="text-accent">one office.</span>
           </>
         }
         intro="Open an area to see how a case usually runs and the questions people ask first."

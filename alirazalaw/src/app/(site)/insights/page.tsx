@@ -26,7 +26,7 @@ export default async function InsightsPage() {
         label="Insights"
         title={
           <>
-            Notes on the law, <em className="italic">in plain English.</em>
+            Notes on the law, <span className="text-accent">in plain English.</span>
           </>
         }
       />

@@ -4,11 +4,9 @@ import { asc, eq } from "drizzle-orm";
 import Hero from "@/components/home/hero";
 import Intro from "@/components/home/intro";
 import PracticeList from "@/components/home/practice-list";
-import MediaWall from "@/components/home/media-wall";
 import Lecture from "@/components/home/lecture";
 import BringList from "@/components/home/bring-list";
 import Courts from "@/components/home/courts";
-import Ticker from "@/components/ui/ticker";
 import Landscape from "@/components/home/landscape";
 import Cyber from "@/components/home/cyber";
 import Updates from "@/components/home/updates";
@@ -25,13 +23,11 @@ export default async function HomePage() {
   return (
     <main>
       <Hero />
-      <Ticker />
       <Courts />
-      <Landscape />
       <PracticeList areas={areas} />
       <Cyber />
+      <Landscape />
       <Updates />
-      <MediaWall />
       <Intro />
       <Lecture />
       <BringList />

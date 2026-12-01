@@ -14,7 +14,7 @@ export default function NotFound() {
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href="/"
-            className="rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep"
+            className="btn btn-primary"
           >
             Go to the home page
           </Link>

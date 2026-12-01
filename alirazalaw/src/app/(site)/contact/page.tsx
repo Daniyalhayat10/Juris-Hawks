@@ -15,7 +15,7 @@ export default function ContactPage() {
         label="Contact"
         title={
           <>
-            Tell us what <em className="italic">happened.</em>
+            Tell us what <span className="text-accent">happened.</span>
           </>
         }
         intro="Call, message on WhatsApp, or send the form. If a hearing or a reply deadline is close, call."

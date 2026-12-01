@@ -85,14 +85,14 @@ export default async function ArticlePage({
           ))}
         </div>
 
-        <div className="mt-16 flex items-center justify-between rounded-2xl border border-line bg-paper-deep p-7">
+        <div className="mt-16 flex items-center justify-between rounded-md border border-line bg-paper-deep p-7">
           <div>
             <div className="font-display text-xl">Have a related question?</div>
             <div className="mt-1 text-sm text-muted">Consultations are conducted directly with Ali Raza.</div>
           </div>
           <Link
             href="/contact"
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper"
+            className="flex shrink-0 items-center gap-1.5 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-paper"
           >
             Book Consultation <ArrowUpRight size={14} />
           </Link>

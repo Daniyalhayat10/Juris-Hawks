@@ -17,7 +17,7 @@ export default function AboutPage() {
         label="About"
         title={
           <>
-            Ali Raza Rao, <em className="italic">advocate.</em>
+            Ali Raza Rao, <span className="text-accent">advocate.</span>
           </>
         }
       />
@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1240px] gap-14 px-6 sm:px-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
           <div className="relative aspect-[3/4] w-full max-w-[400px] bg-paper-deep">
             <Image
-              src="/images/hero-portrait.jpg"
+              src="/images/portrait-blue.jpg"
               alt="Portrait of Ali Raza Rao"
               fill
               sizes="(min-width: 1024px) 400px, 90vw"
@@ -74,7 +74,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep"
+                className="btn btn-primary"
               >
                 Book a consultation
               </Link>

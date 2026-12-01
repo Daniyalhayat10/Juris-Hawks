@@ -38,7 +38,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "LegalService",
   name: "Ali Raza Rao, Advocate",
-  image: "https://alirazalaw.pk/images/office-desk.jpg",
+  image: "https://alirazalaw.pk/images/office-wide.jpg",
   url: "https://alirazalaw.pk",
   telephone: "+923421000004",
   email: "alirazarao@live.com",
@@ -60,10 +60,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme={process.env.NEXT_PUBLIC_THEME || undefined} suppressHydrationWarning>
       <body
         className={`${instrument.variable} ${hanken.variable} antialiased`}
       >
+        {/* Colour set preview: add ?theme=forest, burgundy or charcoal to any address. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var q=new URLSearchParams(location.search).get('theme');if(q)sessionStorage.setItem('theme',q);var t=sessionStorage.getItem('theme');if(t==='forest'||t==='burgundy'||t==='charcoal')document.documentElement.setAttribute('data-theme',t)}catch(e){}",
+          }}
+        />
         {/* eslint-disable-next-line react/no-danger */}
         <script
           type="application/ld+json"

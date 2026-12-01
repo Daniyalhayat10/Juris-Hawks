@@ -100,7 +100,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "saving"}
-        className="mt-10 rounded-full bg-accent px-8 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep disabled:opacity-60"
+        className="mt-10 btn btn-primary disabled:opacity-60"
       >
         {status === "saving" ? "Sending..." : "Send message"}
       </button>

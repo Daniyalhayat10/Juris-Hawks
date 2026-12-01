@@ -50,7 +50,7 @@ export default function FAQPage() {
         label="Questions"
         title={
           <>
-            Questions people <em className="italic">ask first.</em>
+            Questions people <span className="text-accent">ask first.</span>
           </>
         }
       />
@@ -66,7 +66,7 @@ export default function FAQPage() {
           </div>
           <Link
             href="/contact"
-            className="mt-12 inline-block rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep"
+            className="mt-12 inline-block btn btn-primary"
           >
             Ask something else
           </Link>
