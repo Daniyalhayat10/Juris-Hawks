@@ -69,7 +69,7 @@ export default async function ArticlePage({
           <ArrowLeft size={13} /> Insights
         </Link>
 
-        <div className="mt-8 font-sans text-[11px] uppercase tracking-widest text-oxblood">
+        <div className="mt-8 font-sans text-[11px] uppercase tracking-widest text-accent">
           {article.publishedAt} &middot; {article.readingTime}
         </div>
         <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight sm:text-5xl">
@@ -92,7 +92,7 @@ export default async function ArticlePage({
           </div>
           <Link
             href="/contact"
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-oxblood px-5 py-2.5 text-sm font-medium text-paper"
+            className="flex shrink-0 items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper"
           >
             Book Consultation <ArrowUpRight size={14} />
           </Link>
@@ -104,7 +104,7 @@ export default async function ArticlePage({
             <div className="mt-6 space-y-5">
               {related.map((r) => (
                 <Link key={r.slug} href={`/insights/${r.slug}`} className="group block">
-                  <div className="font-display text-lg tracking-tight transition-colors group-hover:text-oxblood">
+                  <div className="font-display text-lg tracking-tight transition-colors group-hover:text-accent">
                     {r.title}
                   </div>
                   <div className="mt-1 font-sans text-[10px] uppercase tracking-wider text-muted">

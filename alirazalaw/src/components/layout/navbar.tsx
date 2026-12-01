@@ -44,7 +44,8 @@ export default function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const overPhoto = isHome && !scrolled && !open;
+  const overPhoto = false;
+  void isHome;
 
   return (
     <>
@@ -54,7 +55,7 @@ export default function Navbar() {
         } ${
           overPhoto
             ? "bg-transparent text-on-night"
-            : "border-b border-line bg-paper/95 text-ink backdrop-blur"
+            : "border-b border-line bg-paper/85 text-ink backdrop-blur-xl"
         }`}
       >
         <div
@@ -108,7 +109,7 @@ export default function Navbar() {
               className={`hidden px-5 py-2.5 text-[14px] font-medium transition-colors sm:block ${
                 overPhoto
                   ? "bg-on-night text-night hover:bg-white"
-                  : "bg-oxblood text-paper hover:bg-oxblood-deep"
+                  : "bg-accent text-paper hover:bg-accent-deep"
               }`}
             >
               Book a consultation

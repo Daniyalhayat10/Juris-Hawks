@@ -74,7 +74,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="bg-oxblood px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep"
+                className="rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep"
               >
                 Book a consultation
               </Link>

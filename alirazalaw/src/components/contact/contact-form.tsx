@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 const FIELD =
-  "w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[17px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-oxblood";
+  "w-full border-0 border-b border-ink/30 bg-transparent px-0 py-3 text-[17px] text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-accent";
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", practiceArea: "", message: "" });
@@ -93,14 +93,14 @@ export default function ContactForm() {
         </label>
       </div>
       {status === "error" && (
-        <p className="mt-6 text-[15px] text-oxblood">
+        <p className="mt-6 text-[15px] text-accent">
           That did not go through. Check the form and try again, or call the office.
         </p>
       )}
       <button
         type="submit"
         disabled={status === "saving"}
-        className="mt-10 bg-oxblood px-8 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep disabled:opacity-60"
+        className="mt-10 rounded-full bg-accent px-8 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep disabled:opacity-60"
       >
         {status === "saving" ? "Sending..." : "Send message"}
       </button>

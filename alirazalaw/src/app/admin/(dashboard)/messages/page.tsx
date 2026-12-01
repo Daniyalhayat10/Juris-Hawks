@@ -22,7 +22,7 @@ export default async function AdminMessagesPage() {
           <div key={r.id} className="rounded-xl border border-line bg-paper-deep p-5">
             <div className="flex items-center justify-between">
               <div className="font-medium">{r.name}</div>
-              <span className="rounded-full bg-oxblood/20 px-2 py-0.5 text-xs text-oxblood">
+              <span className="rounded-full bg-accent/20 px-2 py-0.5 text-xs text-accent">
                 {r.status}
               </span>
             </div>

@@ -34,7 +34,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <div className="font-display text-2xl">Ali Raza</div>
-          <div className="mt-1 font-sans text-[11px] uppercase tracking-[0.2em] text-oxblood">
+          <div className="mt-1 font-sans text-[11px] uppercase tracking-[0.2em] text-accent">
             Chambers Admin
           </div>
         </div>
@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-oxblood"
+              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-accent"
             />
           </div>
           <div>
@@ -56,14 +56,14 @@ export default function AdminLoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-oxblood"
+              className="w-full rounded-lg border border-line bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-accent"
             />
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-oxblood px-4 py-2.5 text-sm font-medium text-paper transition-opacity disabled:opacity-60"
+            className="w-full rounded-lg rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-paper transition-opacity disabled:opacity-60"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>

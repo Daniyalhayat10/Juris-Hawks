@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const COURTS = [
-  { name: "Islamabad High Court", href: "https://ihc.gov.pk/" },
+  { name: "Islamabad High Court (IHC)", href: "https://ihc.gov.pk/" },
   { name: "Lahore High Court", href: "https://lhc.gov.pk/" },
-  { name: "Sindh High Court", href: "https://sindhhighcourt.gov.pk/" },
   { name: "Peshawar High Court", href: "https://peshawarhighcourt.gov.pk/" },
+  { name: "Sindh High Court (Karachi)", href: "https://sindhhighcourt.gov.pk/" },
 ];
 
 const PRACTICE = [
@@ -16,15 +16,17 @@ const PRACTICE = [
 ];
 
 const SITE = [
-  { name: "About", href: "/about" },
+  { name: "Home", href: "/" },
+  { name: "Practice Areas", href: "/practice-areas" },
   { name: "Insights", href: "/insights" },
-  { name: "FAQ", href: "/faq" },
+  { name: "About Us", href: "/about" },
+  { name: "Our Team", href: "/team" },
   { name: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="grain bg-night text-on-night">
+    <footer className="glow bg-night text-on-night">
       <div className="mx-auto max-w-[1240px] px-6 pt-20 sm:px-10">
         <div className="display max-w-3xl text-[clamp(2.4rem,5.4vw,4.6rem)]">
           Facing a case or a notice? Call before you reply to anyone.
@@ -32,13 +34,13 @@ export default function Footer() {
         <div className="mt-10 flex flex-wrap gap-4">
           <Link
             href="/contact"
-            className="bg-on-night px-7 py-3.5 text-[15px] font-medium text-night transition-colors hover:bg-white"
+            className="rounded-full bg-white px-8 py-3.5 text-[15px] font-medium text-night transition-colors hover:bg-sky"
           >
             Book a consultation
           </Link>
           <a
             href="tel:+923421000004"
-            className="border border-white/30 px-7 py-3.5 text-[15px] transition-colors hover:border-white hover:bg-white/10"
+            className="rounded-full border border-white/30 px-8 py-3.5 text-[15px] transition-colors hover:border-white hover:bg-white/10"
           >
             0342 1000004
           </a>
@@ -46,7 +48,7 @@ export default function Footer() {
 
         <div className="mt-20 grid gap-12 border-t border-night-line pt-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="label text-brass">Office</div>
+            <div className="label text-gold">Office</div>
             <p className="mt-5 text-[15px] leading-relaxed text-on-night-muted">
               Office 34, Main Johar Road,
               <br />
@@ -69,7 +71,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="label text-brass">Practice</div>
+            <div className="label text-gold">Practice</div>
             <ul className="mt-5 space-y-3 text-[15px]">
               {PRACTICE.map((l) => (
                 <li key={l.href}>
@@ -82,7 +84,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="label text-brass">Site</div>
+            <div className="label text-gold">Site</div>
             <ul className="mt-5 space-y-3 text-[15px]">
               {SITE.map((l) => (
                 <li key={l.href}>
@@ -95,7 +97,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <div className="label text-brass">Court websites</div>
+            <div className="label text-gold">Quick court access</div>
             <ul className="mt-5 space-y-3 text-[15px]">
               {COURTS.map((c) => (
                 <li key={c.name}>

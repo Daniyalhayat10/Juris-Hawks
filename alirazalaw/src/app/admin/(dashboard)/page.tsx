@@ -38,9 +38,9 @@ export default async function AdminDashboard() {
           <Link
             key={c.label}
             href={c.href}
-            className="rounded-xl border border-line bg-paper-deep p-5 transition-colors hover:border-oxblood/40"
+            className="rounded-xl border border-line bg-paper-deep p-5 transition-colors hover:border-accent/40"
           >
-            <div className="font-display text-3xl text-oxblood">{c.value}</div>
+            <div className="font-display text-3xl text-accent">{c.value}</div>
             <div className="mt-1 text-xs text-muted">{c.label}</div>
           </Link>
         ))}
@@ -48,9 +48,9 @@ export default async function AdminDashboard() {
 
       <div className="mt-10 rounded-xl border border-line bg-paper-deep p-6 text-sm text-muted">
         This dashboard runs against a live SQLite database (via Drizzle ORM).
-        Swap <code className="rounded bg-paper px-1.5 py-0.5 text-oxblood">DATABASE_URL</code> to
+        Swap <code className="rounded bg-paper px-1.5 py-0.5 text-accent">DATABASE_URL</code> to
         a Postgres/Supabase connection string when you&rsquo;re ready to go to production &mdash;
-        the schema and every query in <code className="rounded bg-paper px-1.5 py-0.5 text-oxblood">src/db</code> carry over unchanged.
+        the schema and every query in <code className="rounded bg-paper px-1.5 py-0.5 text-accent">src/db</code> carry over unchanged.
       </div>
     </div>
   );

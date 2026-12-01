@@ -11,11 +11,11 @@ const ITEMS = [
 
 export default function BringList() {
   return (
-    <section className="border-t border-line bg-paper-deep py-24 sm:py-32">
+    <section className="bg-paper-deep py-24 sm:py-32">
       <div className="mx-auto grid max-w-[1240px] gap-14 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
         <Reveal>
           <div className="label flex items-center gap-4 text-muted">
-            <span className="text-oxblood">05</span>
+            <span className="text-accent">09</span>
             <span className="h-px w-10 bg-line" />
             <span>Before you come in</span>
           </div>
@@ -25,7 +25,7 @@ export default function BringList() {
           />
           <Link
             href="/contact"
-            className="mt-10 inline-block bg-oxblood px-7 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep"
+            className="mt-10 inline-block rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep"
           >
             Book a consultation
           </Link>
@@ -37,7 +37,7 @@ export default function BringList() {
                 key={i}
                 className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-6"
               >
-                <span className="label pt-1 text-oxblood">{String(i + 1).padStart(2, "0")}</span>
+                <span className="label pt-1 text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-lg leading-snug text-ink">{t}</span>
               </li>
             ))}

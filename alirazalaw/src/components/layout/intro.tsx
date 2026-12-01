@@ -41,7 +41,7 @@ export function IntroProvider({ children }: { children: React.ReactNode }) {
         {show && (
           <motion.div
             key="curtain"
-            className="fixed inset-0 z-[100] flex items-end bg-night text-on-night"
+            className="glow fixed inset-0 z-[100] flex items-end bg-night text-on-night"
             exit={{ y: "-100%" }}
             transition={{ duration: 1, ease }}
           >

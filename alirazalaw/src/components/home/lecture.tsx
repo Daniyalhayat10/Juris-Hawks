@@ -8,7 +8,7 @@ export default function Lecture() {
       <div className="mx-auto max-w-[1240px] px-6 sm:px-10">
         <div className="grid gap-14 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
           <Reveal>
-            <div className="relative aspect-[3/2] overflow-hidden bg-paper-deep">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl bg-paper-deep">
               <Image
                 src="/images/lecture-photo.jpg"
                 alt="Ali Raza Rao lecturing on the FIA Act, 1974"
@@ -25,7 +25,7 @@ export default function Lecture() {
           <div className="flex flex-col justify-center">
             <Reveal>
               <div className="label flex items-center gap-4 text-muted">
-                <span className="text-oxblood">04</span>
+                <span className="text-accent">08</span>
                 <span className="h-px w-10 bg-line" />
                 <span>Teaching</span>
               </div>

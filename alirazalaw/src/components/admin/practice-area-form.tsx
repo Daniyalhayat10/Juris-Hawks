@@ -68,7 +68,7 @@ export default function PracticeAreaFormFields({
             required
             value={form.name}
             onChange={(e) => set("name", e.target.value)}
-            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
+            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-accent"
           />
         </div>
         <div>
@@ -77,7 +77,7 @@ export default function PracticeAreaFormFields({
             required
             value={form.slug}
             onChange={(e) => set("slug", e.target.value)}
-            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
+            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-accent"
           />
         </div>
       </div>
@@ -87,7 +87,7 @@ export default function PracticeAreaFormFields({
         <input
           value={form.eyebrow}
           onChange={(e) => set("eyebrow", e.target.value)}
-          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
+          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-accent"
         />
       </div>
 
@@ -98,7 +98,7 @@ export default function PracticeAreaFormFields({
           rows={2}
           value={form.shortDescription}
           onChange={(e) => set("shortDescription", e.target.value)}
-          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
+          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-accent"
         />
       </div>
 
@@ -109,7 +109,7 @@ export default function PracticeAreaFormFields({
           rows={6}
           value={form.overview}
           onChange={(e) => set("overview", e.target.value)}
-          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
+          className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-accent"
         />
       </div>
 
@@ -120,7 +120,7 @@ export default function PracticeAreaFormFields({
             type="number"
             value={form.order}
             onChange={(e) => set("order", Number(e.target.value))}
-            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-oxblood"
+            className="w-full rounded-lg border border-line bg-paper-deep px-3.5 py-2.5 text-sm outline-none focus:border-accent"
           />
         </div>
         <div className="flex items-end gap-2 pb-2.5">
@@ -140,7 +140,7 @@ export default function PracticeAreaFormFields({
         <button
           type="submit"
           disabled={saving}
-          className="rounded-lg bg-oxblood px-5 py-2.5 text-sm font-medium text-paper disabled:opacity-60"
+          className="rounded-lg rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-paper disabled:opacity-60"
         >
           {saving ? "Saving..." : "Save"}
         </button>

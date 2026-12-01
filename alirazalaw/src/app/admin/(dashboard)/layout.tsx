@@ -29,7 +29,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <aside className="hidden w-64 shrink-0 border-r border-line bg-paper-deep sm:block">
         <div className="border-b border-line px-6 py-6">
           <div className="font-display text-xl">Ali Raza</div>
-          <div className="font-sans text-[10px] uppercase tracking-[0.2em] text-oxblood">
+          <div className="font-sans text-[10px] uppercase tracking-[0.2em] text-accent">
             Chambers Admin
           </div>
         </div>

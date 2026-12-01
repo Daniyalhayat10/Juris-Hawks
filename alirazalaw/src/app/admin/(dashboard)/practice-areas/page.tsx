@@ -19,7 +19,7 @@ export default async function AdminPracticeAreasPage() {
         </div>
         <Link
           href="/admin/practice-areas/new"
-          className="flex items-center gap-1.5 rounded-lg bg-oxblood px-4 py-2 text-sm font-medium text-paper"
+          className="flex items-center gap-1.5 rounded-lg rounded-full bg-accent px-4 py-2 text-sm font-medium text-paper"
         >
           <Plus size={15} /> New
         </Link>
@@ -45,7 +45,7 @@ export default async function AdminPracticeAreasPage() {
                 <td className="px-5 py-3.5">
                   <span
                     className={`rounded-full px-2 py-0.5 text-xs ${
-                      r.published ? "bg-oxblood/20 text-oxblood" : "bg-muted text-muted"
+                      r.published ? "bg-accent/20 text-accent" : "bg-muted text-muted"
                     }`}
                   >
                     {r.published ? "Live" : "Draft"}
@@ -53,7 +53,7 @@ export default async function AdminPracticeAreasPage() {
                 </td>
                 <td className="px-5 py-3.5 text-right">
                   <div className="flex justify-end gap-3">
-                    <Link href={`/admin/practice-areas/${r.id}/edit`} className="text-oxblood hover:underline">
+                    <Link href={`/admin/practice-areas/${r.id}/edit`} className="text-accent hover:underline">
                       Edit
                     </Link>
                     <DeleteButton id={r.id} name={r.name} />

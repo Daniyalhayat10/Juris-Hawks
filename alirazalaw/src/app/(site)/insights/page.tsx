@@ -54,12 +54,12 @@ export default async function InsightsPage() {
                     <span className="normal-case tracking-normal">{a.readingTime}</span>
                   </div>
                   <div>
-                    <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)] transition-colors group-hover:text-oxblood">
+                    <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)] transition-colors group-hover:text-accent">
                       {a.title}
                     </h2>
                     <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-soft">{a.excerpt}</p>
                   </div>
-                  <span aria-hidden className="hidden text-xl text-muted transition-all group-hover:translate-x-1 group-hover:text-oxblood sm:block">
+                  <span aria-hidden className="hidden text-xl text-muted transition-all group-hover:translate-x-1 group-hover:text-accent sm:block">
                     &rarr;
                   </span>
                 </Link>

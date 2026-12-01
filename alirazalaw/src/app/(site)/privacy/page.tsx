@@ -6,7 +6,7 @@ export default function PrivacyPage() {
   return (
     <main className="pt-40 pb-24 sm:pt-48">
       <div className="mx-auto max-w-2xl px-6 sm:px-10">
-        <div className="font-sans text-[11px] uppercase tracking-[0.2em] text-oxblood">Privacy</div>
+        <div className="font-sans text-[11px] uppercase tracking-[0.2em] text-accent">Privacy</div>
         <h1 className="mt-3 font-display text-4xl leading-tight tracking-tight sm:text-5xl">
           Privacy Policy
         </h1>
@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             <h2 className="font-display text-xl text-ink">Contact</h2>
             <p className="mt-2">
               Questions about this policy can be directed to{" "}
-              <a href="mailto:alirazarao@live.com" className="text-oxblood hover:underline">
+              <a href="mailto:alirazarao@live.com" className="text-accent hover:underline">
                 alirazarao@live.com
               </a>
               .

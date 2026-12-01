@@ -9,6 +9,9 @@ import Lecture from "@/components/home/lecture";
 import BringList from "@/components/home/bring-list";
 import Courts from "@/components/home/courts";
 import Ticker from "@/components/ui/ticker";
+import Landscape from "@/components/home/landscape";
+import Cyber from "@/components/home/cyber";
+import Updates from "@/components/home/updates";
 
 export const dynamic = "force-dynamic";
 
@@ -23,12 +26,15 @@ export default async function HomePage() {
     <main>
       <Hero />
       <Ticker />
-      <Intro />
+      <Courts />
+      <Landscape />
       <PracticeList areas={areas} />
+      <Cyber />
+      <Updates />
       <MediaWall />
+      <Intro />
       <Lecture />
       <BringList />
-      <Courts />
     </main>
   );
 }

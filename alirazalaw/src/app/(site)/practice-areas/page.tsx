@@ -43,7 +43,7 @@ export default async function PracticeAreasPage() {
                 >
                   <span className="label text-muted">{String(i + 1).padStart(2, "0")}</span>
                   <span>
-                    <span className="display block text-[clamp(1.8rem,3vw,2.8rem)] transition-transform duration-500 group-hover:translate-x-2 group-hover:text-oxblood">
+                    <span className="display block text-[clamp(1.8rem,3vw,2.8rem)] transition-transform duration-500 group-hover:translate-x-2 group-hover:text-accent">
                       {a.name}
                     </span>
                     <span className="label mt-2 block text-muted">{a.eyebrow}</span>
@@ -53,7 +53,7 @@ export default async function PracticeAreasPage() {
                   </span>
                   <span
                     aria-hidden
-                    className="hidden text-xl text-muted transition-all duration-500 group-hover:translate-x-1 group-hover:text-oxblood sm:block"
+                    className="hidden text-xl text-muted transition-all duration-500 group-hover:translate-x-1 group-hover:text-accent sm:block"
                   >
                     &rarr;
                   </span>

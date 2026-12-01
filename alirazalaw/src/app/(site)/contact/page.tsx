@@ -28,7 +28,7 @@ export default function ContactPage() {
               <div className="border-b border-line py-6">
                 <dt className="label text-muted">Phone</dt>
                 <dd className="mt-2">
-                  <a href="tel:+923421000004" className="display text-3xl hover:text-oxblood">
+                  <a href="tel:+923421000004" className="display text-3xl hover:text-accent">
                     0342 1000004
                   </a>
                 </dd>
@@ -67,7 +67,7 @@ export default function ContactPage() {
                   href="https://www.google.com/maps/search/?api=1&query=Main+Johar+Road+F-8+Markaz+Islamabad"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-u mt-3 inline-block text-[15px] text-oxblood"
+                  className="link-u mt-3 inline-block text-[15px] text-accent"
                 >
                   Open in Google Maps
                 </a>

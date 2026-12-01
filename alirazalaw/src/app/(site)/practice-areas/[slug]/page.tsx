@@ -50,12 +50,12 @@ export default async function PracticeAreaDetail({
         <div className="mx-auto grid max-w-[1240px] gap-16 px-6 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
           <aside className="lg:sticky lg:top-36 lg:self-start">
             <div className="label text-muted">Talk to us</div>
-            <a href="tel:+923421000004" className="display mt-4 block text-3xl hover:text-oxblood">
+            <a href="tel:+923421000004" className="display mt-4 block text-3xl hover:text-accent">
               0342 1000004
             </a>
             <Link
               href="/contact"
-              className="mt-6 inline-block bg-oxblood px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-oxblood-deep"
+              className="mt-6 inline-block rounded-full bg-accent px-6 py-3 text-[15px] font-medium text-paper transition-colors hover:bg-accent-deep"
             >
               Book a consultation
             </Link>
@@ -79,7 +79,7 @@ export default async function PracticeAreaDetail({
                 <ol className="mt-6 border-t border-ink/80">
                   {steps.map((s, i) => (
                     <li key={i} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-5">
-                      <span className="label pt-1.5 text-oxblood">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="label pt-1.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
                       <span className="text-[17px] leading-snug text-ink">{s}</span>
                     </li>
                   ))}
